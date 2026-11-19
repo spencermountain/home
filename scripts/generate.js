@@ -19,7 +19,14 @@ const root = '.output/public'
 if (!args.url && !('no-build' in args)) execSync('pnpm build', { stdio: 'inherit' })
 
 // -- 2. serve + print --
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml' }
+const types = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.woff2': 'font/woff2',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml'
+}
 const serve = () =>
   new Promise((done) => {
     const server = createServer(async (req, res) => {
@@ -62,8 +69,7 @@ pdf.setTitle(title, { showInWindowTitleBar: true })
 pdf.setAuthor(basics.name)
 pdf.setSubject(subject)
 pdf.setKeywords(keywords)
-pdf.setCreator('Vue + Playwright (spencermounta.in/resume)')
-pdf.setProducer('Chromium + pdf-lib')
+pdf.setCreator('spencermountain)')
 pdf.setLanguage(config.lang)
 pdf.setCreationDate(now)
 pdf.setModificationDate(now)
@@ -78,7 +84,6 @@ const xmp = `<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
     xmlns:dc="http://purl.org/dc/elements/1.1/"
     xmlns:xmp="http://ns.adobe.com/xap/1.0/"
     xmlns:pdf="http://ns.adobe.com/pdf/1.3/"
-    xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/">
    <dc:format>application/pdf</dc:format>
    <dc:title><rdf:Alt><rdf:li xml:lang="x-default">${esc(title)}</rdf:li></rdf:Alt></dc:title>
    <dc:creator><rdf:Seq><rdf:li>${esc(basics.name)}</rdf:li></rdf:Seq></dc:creator>
@@ -89,10 +94,7 @@ const xmp = `<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
    <xmp:CreateDate>${iso}</xmp:CreateDate>
    <xmp:ModifyDate>${iso}</xmp:ModifyDate>
    <xmp:MetadataDate>${iso}</xmp:MetadataDate>
-   <xmp:CreatorTool>Vue + Playwright</xmp:CreatorTool>
-   <pdf:Producer>Chromium + pdf-lib</pdf:Producer>
    <pdf:Keywords>${esc(keywords.join(', '))}</pdf:Keywords>
-   <xmpRights:Marked>False</xmpRights:Marked>
   </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>
@@ -104,7 +106,13 @@ pdf.catalog.set(PDFName.of('Metadata'), pdf.context.register(xmpStream))
 const jsonResume = JSON.stringify(toJsonResume(), null, 2)
 const jsonLd = JSON.stringify(toJsonLd(), null, 2)
 const attach = (str, name, mimeType, description) =>
-  pdf.attach(Buffer.from(str), name, { mimeType, description, creationDate: now, modificationDate: now, afRelationship: AFRelationship.Data })
+  pdf.attach(Buffer.from(str), name, {
+    mimeType,
+    description,
+    creationDate: now,
+    modificationDate: now,
+    afRelationship: AFRelationship.Data
+  })
 await attach(jsonResume, 'resume.json', 'application/json', 'JSON Resume v1.0.0 (jsonresume.org)')
 await attach(jsonLd, 'resume.jsonld', 'application/ld+json', 'schema.org Person (JSON-LD)')
 
