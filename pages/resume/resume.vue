@@ -6,12 +6,15 @@ import Split from './lib/Split.vue'
 import Bullets from './lib/Bullets.vue'
 import Work from './lib/Work.vue'
 import Repo from './lib/Repo.vue'
+import Timeline from './lib/Timeline.vue'
 import { basics } from './data.js'
 import bullets from './data/bullets.js'
 import jobs from './data/work-history.js'
 import projects from './data/projects.js'
 
 defineProps({ clip: Boolean })
+// the job being hovered in the work list or the timeline - each highlights it in the other
+const active = ref(null)
 </script>
 
 <template>
@@ -19,38 +22,46 @@ defineProps({ clip: Boolean })
   <div class="resume-theme col w-full grow font-(family-name:--font-body) text-black">
     <Card :clip="clip">
       <Top :email="basics.email">
-        <!-- two columns: name + subtitle on the left, location on the right -->
-        <div class="flex w-full items-start justify-between gap-4">
+        <!-- two columns: name + subtitle on the left, location on the right. the location drops under the name when squeezed -->
+        <template #head>
+          <div class="flex w-full flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div class="col-left">
-            <h1 class="text-3xl font-bold">{{ basics.name }}</h1>
+            <h1 class="text-3xl font-bold text-[#347c9e]">{{ basics.name }}</h1>
             <p class="font-light">{{ basics.label }}</p>
           </div>
-          <div class="col-right shrink-0">
+          <!-- right-aligned beside the name; left-aligned once it has dropped under it (head narrower than ~310px: name + gap + this) -->
+          <div class="flex shrink-0 flex-col items-end @max-[309px]:items-start">
             <p class="text-sm">{{ basics.location.city }}, Canada</p>
             <a href="https://spencermountain.dev" class="text-sm">spencermountain.dev</a>
             <div class="flex gap-2">
-              <a href="https://github.com/spencermountain" class="text-sm">github.com</a>
-              <a href="https://tangled.org/spencermountain.dev" class="text-sm">tangled.org</a>
+              <!-- <a href="https://github.com/spencermountain" class="text-sm">github.com</a> -->
+              <!-- <a href="https://tangled.org/spencermountain.dev" class="text-sm">tangled.org</a> -->
               <!-- <a href="https://linkedin.com/in/spencermountain" class="text-sm">linkedIn</a> -->
             </div>
           </div>
-        </div>
-        <!-- full-width description -->
-        <p class="w-full">
-          {{ basics.intro.pre }}<a :href="basics.intro.url">{{ basics.intro.link }}</a
-          >{{ basics.intro.post }}
-        </p>
+          </div>
+          <!-- description, under the name row -->
+          <p class="w-full">
+            {{ basics.intro.pre }}<a :href="basics.intro.url" class="font-bold whitespace-nowrap no-underline transition-colors duration-100 hover:text-navy hover:underline hover:decoration-navy">{{ basics.intro.link }}</a
+            >{{ basics.intro.post }}
+          </p>
+        </template>
         <Bullets :items="bullets" />
       </Top>
 
       <Split class="mt-6">
-        <template #left><Work :jobs="jobs" /></template>
+        <template #left><Work :jobs="jobs" :active="active" @hover="active = $event" /></template>
         <template #right>
           <div class="col-left w-full gap-3">
+            <!-- the negative margin eats most of the gap under the label -->
+            <h2 class="-mb-2 text-sm text-lighter">Projects:</h2>
             <Repo v-for="p in projects" :key="p.name" :repo="p" />
           </div>
         </template>
       </Split>
+
+      <!-- pinned to the bottom of the card -->
+      <Timeline :jobs="jobs" :active="active" class="mt-auto pt-6" @hover="active = $event" />
     </Card>
   </div>
 </template>

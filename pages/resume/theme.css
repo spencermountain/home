@@ -5,7 +5,9 @@
   --color-background: #e8e8e8;
   --color-foreground: #faf9f9;
   --color-white: #fff;
-  --color-blue: #118eca;
+  --color-blue: #1c75a0;
+  --color-navy: #1c4e88; /* hover colour for blue titles */
+  --color-yellow: #f3e470; /* github stars */
 
   /* text + icon buttons, and a ramp of the same blue-grey either side of it */
   --color-darkest: #1d1e23;
@@ -20,6 +22,9 @@
   --font-family: 'Tajawal', sans-serif;
   /*--font-family: 'Recia', Georgia, serif;*/
   /*--font-family: 'Martel', Georgia, serif;*/
+
+  /* font-mono, for the email */
+  --font-mono: 'Paper Mono', ui-monospace, Menlo, monospace;
 
   /* the resume's main font */
   --font-body: var(--font-family);

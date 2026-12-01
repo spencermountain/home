@@ -14,4 +14,7 @@ export default {
 
   // -- two-column section: left column is `ratio` times wider than the right (golden ratio) --
   split: { ratio: 1.618, minHeight: '720px' }
+
+  // -- timeline: labels under the bar, centred on a date --
+  // marks: [{ date: '2016-07', label: 'turned 30' }]
 }

@@ -3,17 +3,17 @@
 
 export const basics = {
   name: 'Spencer Kelly',
-  label: 'Software developer, AI, NLP',
+  label: 'Software developer, AI',
   email: 'spencermountain@gmail.com',
   url: 'https://spencermountain.dev',
   location: { city: 'Toronto', region: 'Ontario', countryCode: 'CA' },
   // summary is plain text for machines; `intro` is the on-page version with a link
-  summary: 'Reluctant author of compromise, popular open-source NLP library',
+  summary: 'Author of compromise, popular open-source NLP library',
   intro: {
-    pre: 'Reluctant author of ',
+    pre: 'reluctant author of open-source library ',
     link: 'nlp-compromise',
     url: 'https://github.com/spencermountain/compromise/',
-    post: ', popular open-source NLP library'
+    post: '.'
   },
   profiles: [
     { network: 'Portfolio', username: 'spencermountain', url: 'https://spencermountain.dev/' },

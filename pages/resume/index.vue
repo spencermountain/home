@@ -8,14 +8,14 @@ import Resume from './resume.vue'
 const clip = false // cut the card at one A4 page
 
 useHead({ title: 'Spencer Kelly - Resume' })
-// tertiary ghost button: no fill, darkens on hover
-const ghost = 'row-center size-11 shrink-0 rounded-lg text-black no-underline transition-colors duration-200 hover:bg-black/10'
+// tertiary ghost button: no fill. on hover: a faint fill, the icon turns blue + grows a touch
+const ghost = 'row-center size-11 shrink-0 rounded-lg text-black no-underline transition-colors duration-150 hover:bg-black/5 hover:text-blue [&>svg]:transition-transform [&>svg]:duration-150 hover:[&>svg]:scale-105'
 </script>
 
 <template>
   <!-- screen: nav + card + footer on a tinted page. print: only the card -->
   <div
-    class="resume-theme col min-h-screen bg-background font-(family-name:--font-body) text-black print:min-h-0 print:bg-white"
+    class="resume-theme col min-h-screen min-w-80 bg-background font-(family-name:--font-body) text-black print:min-h-0 print:bg-white"
   >
     <NavBar>
       <template #left>

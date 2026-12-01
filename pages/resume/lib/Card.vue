@@ -12,7 +12,7 @@ const vars = { '--pad-y': pad.y, '--pad-x': pad.x, '--margin-y': margin.y, '--pa
 
 <template>
   <!-- the resume 'page'. screen: a responsive card. print: just the paper -->
-  <article class="card col-left w-full grow rounded-xl bg-foreground shadow-card print:rounded-none print:bg-white print:shadow-none" :class="{ clip }" :style="vars">
+  <article class="card col-left w-full grow rounded-xl bg-foreground shadow-[1px_1px_5px_rgba(0,0,0,0.1)] print:rounded-none print:bg-white print:shadow-none" :class="{ clip }" :style="vars">
     <slot />
   </article>
 </template>
