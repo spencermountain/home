@@ -1,0 +1,11 @@
+/* fonts for the resume. woff2 only. a face is only downloaded once some text uses it,
+   so unused ones here cost nothing. pick which are in use in theme.css */
+
+/* -- Paper Mono (mono) - variable, thin to extrabold. no italic -- */
+@font-face {
+  font-family: 'Paper Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('~/assets/fonts/papermono/PaperMono[wght].woff2') format('woff2');
+}

@@ -29,6 +29,11 @@
   --color-softblack: #463d4f;
   --color-dark: #443d3d;
   --color-black: #333333;
+  /* resume page (pages/resume/theme.css) */
+  --color-darker: #2e3037;
+  --color-darkest: #1d1e23;
+  --color-background: #f0f0e6;
+  --color-foreground: #faf9f9;
 
   --shadow-card: 2px 2px 8px 0 rgba(0, 0, 0, 0.2);
   --font-sans: 'Tajawal', sans-serif;

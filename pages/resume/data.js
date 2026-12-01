@@ -3,7 +3,7 @@
 
 export const basics = {
   name: 'Spencer Kelly',
-  label: 'Software developer, NLP',
+  label: 'Software developer, AI, NLP',
   email: 'spencermountain@gmail.com',
   url: 'https://spencermountain.dev',
   location: { city: 'Toronto', region: 'Ontario', countryCode: 'CA' },

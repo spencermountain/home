@@ -25,5 +25,9 @@ export default {
   white: '#fbfbfb',
   softblack: '#463d4f',
   dark: '#443d3d',
-  black: '#333333'
+  black: '#333333',
+  darker: '#2e3037', // resume page
+  darkest: '#1d1e23', // resume page
+  background: '#f0f0e6', // resume page
+  foreground: '#faf9f9' // resume card
 }
