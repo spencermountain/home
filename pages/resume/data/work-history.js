@@ -7,19 +7,19 @@ export default [
     description: 'Transportation analytics',
     summary: 'Traffic volume and collision pattern analysis'
   },
-  // {
-  //   name: 'Fluent',
-  //   url: 'https://www.fluent.co/',
-  //   startDate: '2021-04',
-  //   endDate: '2023-10',
-  //   description: 'Language-learning startup',
-  //   summary: 'Inline webpage modification'
-  // },
+  {
+    name: 'Fluent',
+    url: 'https://www.fluent.co/',
+    startDate: '2021-04',
+    endDate: '2023-10',
+    description: 'Language-learning startup',
+    summary: 'Inline webpage modification'
+  },
   {
     name: 'MBI Health',
     url: 'https://mbihealthcaretechnologies.com/',
     startDate: '2019-07',
-    endDate: '2024-03',
+    endDate: '2021-03',
     description: 'Clinical record analysis',
     summary: 'Medical transcript and diagnosis parser'
   },

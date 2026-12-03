@@ -4,15 +4,21 @@ import Card from './lib/Card.vue'
 import Top from './lib/Top.vue'
 import Split from './lib/Split.vue'
 import Bullets from './lib/Bullets.vue'
+import Links from './lib/Links.vue'
+import Gallery from './lib/Gallery.vue'
 import Work from './lib/Work.vue'
 import Repo from './lib/Repo.vue'
 import Timeline from './lib/Timeline.vue'
-import { basics } from './data.js'
+import { basics } from './data/basics.js'
 import bullets from './data/bullets.js'
 import jobs from './data/work-history.js'
 import projects from './data/projects.js'
+import ai from './data/ai.js'
+import gallery from './data/gallery.js'
 
 defineProps({ clip: Boolean })
+// 'spencermountain.dev', the link text for the site
+const host = new URL(basics.url).host
 // the job being hovered in the work list or the timeline - each highlights it in the other
 const active = ref(null)
 </script>
@@ -31,8 +37,8 @@ const active = ref(null)
           </div>
           <!-- right-aligned beside the name; left-aligned once it has dropped under it (head narrower than ~310px: name + gap + this) -->
           <div class="flex shrink-0 flex-col items-end @max-[309px]:items-start">
-            <p class="text-sm">{{ basics.location.city }}, Canada</p>
-            <a href="https://spencermountain.dev" class="text-sm">spencermountain.dev</a>
+            <p class="text-sm">{{ basics.location.city }}, {{ basics.location.country }}</p>
+            <a :href="basics.url" class="text-sm">{{ host }}</a>
             <div class="flex gap-2">
               <!-- <a href="https://github.com/spencermountain" class="text-sm">github.com</a> -->
               <!-- <a href="https://tangled.org/spencermountain.dev" class="text-sm">tangled.org</a> -->
@@ -56,9 +62,13 @@ const active = ref(null)
             <!-- the negative margin eats most of the gap under the label -->
             <h2 class="-mb-2 text-sm text-lighter">Projects:</h2>
             <Repo v-for="p in projects" :key="p.name" :repo="p" />
+            <h2 class="mt-3 -mb-2 text-sm text-lighter">AI:</h2>
+            <Links :items="ai" />
           </div>
         </template>
       </Split>
+
+      <Gallery :items="gallery" class="mt-6" />
 
       <!-- pinned to the bottom of the card -->
       <Timeline :jobs="jobs" :active="active" class="mt-auto pt-6" @hover="active = $event" />

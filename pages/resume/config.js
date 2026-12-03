@@ -1,19 +1,27 @@
-// tunable settings for /resume
+// tunable settings for /resume and `pnpm pdf`
+const filename = 'spencer-kelly-resume.pdf'
+
 export default {
   home: '/', // https://spencermountain.dev/
-  pdf: '/resume/spencer-kelly-resume.pdf',
-  pdfName: 'spencer-kelly-resume.pdf',
+  lang: 'en-CA',
+
+  // -- pdf output (dirs are relative to the repo root) --
+  filename,
+  pdf: `/resume/${filename}`, // what the download button fetches
+  out: ['public/resume', '.output/public/resume'],
 
   // -- paper --
   page: 'A4',
   pageHeight: '297mm', // A4 is 210 x 297mm
-  // print margin, repeated on every sheet. 12mm is near the low end of what's safe to print
+  // white space around the printed page. it's padding on the card rather than a printer margin,
+  // so it survives 'margins: none' and other print settings. 12mm is near the low end of what's safe to print
   margin: { y: '12mm', x: '14mm' },
   // card padding on screen - tighter than the print margin
   pad: { y: '1.25rem', x: '1.5rem' },
 
   // -- two-column section: left column is `ratio` times wider than the right (golden ratio) --
-  split: { ratio: 1.618, minHeight: '720px' }
+  // minHeight reserves empty space under the columns. 0 lets the picture row sit right below them
+  split: { ratio: 1.618, minHeight: '0px' }
 
   // -- timeline: labels under the bar, centred on a date --
   // marks: [{ date: '2016-07', label: 'turned 30' }]

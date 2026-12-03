@@ -4,10 +4,36 @@ import config from './config.js'
 import NavBar from './lib/NavBar.vue'
 import FootBar from './lib/FootBar.vue'
 import Resume from './resume.vue'
+import { basics, keywords } from './data/basics.js'
+import { toJsonLd } from './lib/schema.js'
 
 const clip = false // cut the card at one A4 page
 
-useHead({ title: 'Spencer Kelly - Resume' })
+// <head> metadata, for search engines, link previews, resume parsers + AI crawlers
+const title = `${basics.name} - Resume`
+useHead({
+  title,
+  htmlAttrs: { lang: config.lang },
+  meta: [
+    { name: 'description', content: `${basics.name} - ${basics.summary}` },
+    { name: 'author', content: basics.name },
+    { name: 'keywords', content: keywords.join(', ') },
+    { property: 'og:type', content: 'profile' },
+    { property: 'og:title', content: title },
+    { property: 'og:description', content: basics.summary },
+    { property: 'og:url', content: new URL('/resume/', basics.url).href },
+    { property: 'profile:first_name', content: basics.name.split(' ')[0] },
+    { property: 'profile:last_name', content: basics.name.split(' ').at(-1) },
+    { property: 'profile:username', content: basics.profiles[0].username }
+  ],
+  link: [
+    { rel: 'canonical', href: new URL('/resume/', basics.url).href },
+    { rel: 'alternate', type: 'application/pdf', href: config.pdf, title: 'Resume (PDF)' },
+    { rel: 'alternate', type: 'application/json', href: '/resume/resume.json', title: 'JSON Resume' }
+  ],
+  // schema.org Person, the structured data most parsers look for
+  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(toJsonLd()) }]
+})
 // tertiary ghost button: no fill. on hover: a faint fill, the icon turns blue + grows a touch
 const ghost = 'row-center size-11 shrink-0 rounded-lg text-black no-underline transition-colors duration-150 hover:bg-black/5 hover:text-blue [&>svg]:transition-transform [&>svg]:duration-150 hover:[&>svg]:scale-105'
 </script>
@@ -37,7 +63,7 @@ const ghost = 'row-center size-11 shrink-0 rounded-lg text-black no-underline tr
       <template #middle>
         <a
           :href="config.pdf"
-          :download="config.pdfName"
+          :download="config.filename"
           :class="ghost"
           class="ml-auto"
           aria-label="Download resume as pdf"

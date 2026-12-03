@@ -2,7 +2,7 @@
 
 /* resume-only palette + sizes. overrides the site's --color-* inside .resume-theme only */
 .resume-theme {
-  --color-background: #e8e8e8;
+  --color-background: #ececec;
   --color-foreground: #faf9f9;
   --color-white: #fff;
   --color-blue: #1c75a0;

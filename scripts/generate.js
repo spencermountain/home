@@ -1,5 +1,6 @@
 // `pnpm pdf` - render /resume to a tagged, metadata-rich pdf
 //   1. `nuxt generate` (skip with --no-build, or point at a running server with --url=http://localhost:3000/resume)
+//      --out=some/dir writes there instead of config.out (to try it without replacing the live pdf)
 //   2. serve .output/public, print /resume with headless chromium (playwright)
 //   3. add Info + XMP metadata, and embed resume.json + JSON-LD as attachments (pdf-lib)
 import { createServer } from 'node:http'
@@ -9,7 +10,7 @@ import { join, extname } from 'node:path'
 import { chromium } from 'playwright'
 import { PDFDocument, PDFName, AFRelationship } from 'pdf-lib'
 import config from '../pages/resume/config.js'
-import { basics, keywords } from '../pages/resume/data.js'
+import { basics, keywords } from '../pages/resume/data/basics.js'
 import { toJsonResume, toJsonLd } from '../pages/resume/lib/schema.js'
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')))
@@ -25,7 +26,11 @@ const types = {
   '.css': 'text/css',
   '.woff2': 'font/woff2',
   '.json': 'application/json',
-  '.svg': 'image/svg+xml'
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.pdf': 'application/pdf'
 }
 const serve = () =>
   new Promise((done) => {
@@ -60,7 +65,7 @@ server?.close()
 // -- 3. metadata --
 const pdf = await PDFDocument.load(raw)
 const pages = pdf.getPageCount()
-if (pages > 1) console.warn(`\n⚠️  resume is ${pages} pages - tighten config.js (fontSize, margin, timelineHeight)\n`)
+if (pages > 1) console.warn(`\n⚠️  resume is ${pages} pages - tighten config.js (margin, split.minHeight)\n`)
 
 const now = new Date()
 const title = `${basics.name} - Resume`
@@ -117,9 +122,10 @@ await attach(jsonResume, 'resume.json', 'application/json', 'JSON Resume v1.0.0 
 await attach(jsonLd, 'resume.jsonld', 'application/ld+json', 'schema.org Person (JSON-LD)')
 
 const bytes = await pdf.save()
-for (const dir of config.out) {
+const out = args.out ? [args.out] : config.out
+for (const dir of out) {
   await mkdir(dir, { recursive: true })
   await writeFile(join(dir, config.filename), bytes)
   await writeFile(join(dir, 'resume.json'), jsonResume)
 }
-console.log(`✓ ${config.filename} (${pages} page, ${(bytes.length / 1024).toFixed(0)}kb) -> ${config.out.join(', ')}`)
+console.log(`✓ ${config.filename} (${pages} page, ${(bytes.length / 1024).toFixed(0)}kb) -> ${out.join(', ')}`)

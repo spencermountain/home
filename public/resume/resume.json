@@ -2,20 +2,21 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Spencer Kelly",
-    "label": "Software developer, NLP",
+    "label": "Software developer, AI",
     "email": "spencermountain@gmail.com",
-    "url": "https://spencermounta.in/",
+    "url": "https://spencermountain.dev",
     "location": {
       "city": "Toronto",
       "region": "Ontario",
-      "countryCode": "CA"
+      "countryCode": "CA",
+      "country": "Canada"
     },
-    "summary": "Reluctant author of compromise, popular open-source NLP library",
+    "summary": "Author of compromise, popular open-source NLP library",
     "profiles": [
       {
         "network": "Portfolio",
-        "username": "spencermounta.in",
-        "url": "https://spencermounta.in/"
+        "username": "spencermountain",
+        "url": "https://spencermountain.dev/"
       },
       {
         "network": "GitHub",
@@ -35,92 +36,73 @@
       "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-safety/big-data-innovation-team/",
       "startDate": "2024-03",
       "endDate": "2026-09",
-      "description": "Transportation",
-      "summary": "Traffic volumes and collision pattern analysis"
-    },
-    {
-      "name": "Fluent",
-      "url": "https://www.fluent.co/",
-      "startDate": "2020-05",
-      "endDate": "2023-10",
-      "description": "Language-learning",
-      "summary": "Inline translation of webpages"
+      "description": "Transportation analytics",
+      "summary": "Traffic volume and collision pattern analysis"
     },
     {
       "name": "MBI Health",
       "url": "https://mbihealthcaretechnologies.com/",
       "startDate": "2019-07",
-      "endDate": "2020-05",
-      "description": "NHS",
-      "summary": "Medical transcript/diagnosis analysis"
+      "endDate": "2024-03",
+      "description": "Clinical record analysis",
+      "summary": "Medical transcript and diagnosis parser"
     },
     {
       "name": "Small Wins",
-      "url": "https://begin.com/",
-      "startDate": "2015-12",
-      "endDate": "2018-04",
-      "description": "Startup",
-      "summary": "Dialogue interface"
+      "url": "https://www.linkedin.com/company/-begin/home/",
+      "startDate": "2017-12",
+      "endDate": "2019-04",
+      "description": "Calendar startup",
+      "summary": "Chat interface / Desktop app"
     },
     {
       "name": "Govinvest",
       "url": "https://govinvest.com/",
-      "startDate": "2015-05",
-      "endDate": "2017-12",
-      "description": "Pension funds",
-      "summary": "Interpretation of pension liability models"
+      "startDate": "2015-10",
+      "endDate": "2017-07",
+      "description": "Financial modeling",
+      "summary": "American Municipal pension liabilities"
     },
     {
       "name": "State.com",
       "url": "https://en.wikipedia.org/wiki/State_(website)",
-      "startDate": "2010-11",
-      "endDate": "2014-12",
+      "startDate": "2010-12",
+      "endDate": "2015-10",
       "description": "Social network",
-      "summary": "Freebase + Wordnet integration"
-    }
-  ],
-  "projects": [
-    {
-      "name": "Open-source maintainer, >15k GitHub stars",
-      "url": "https://github.com/spencermountain/"
-    },
-    {
-      "name": "\"Fishing for Magikarp\" role, wtf_wikipedia",
-      "url": "https://github.com/spencermountain/wtf_wikipedia/pull/573",
-      "startDate": "2024"
-    }
-  ],
-  "publications": [
-    {
-      "name": "Geocoding social conversations with NLP and JavaScript",
-      "publisher": "Microsoft",
-      "url": "https://devblogs.microsoft.com/cse/2017/06/06/geocoding-social-conversations-nlp-javascript/",
-      "releaseDate": "2017"
-    },
-    {
-      "name": "Software patent US20150089409A1 - word-sense classification technique",
-      "publisher": "USPTO",
-      "url": "https://patents.google.com/patent/US20150089409A1/en",
-      "releaseDate": "2013"
+      "summary": "Wikipedia + Wordnet integration"
     }
   ],
   "awards": [
     {
       "title": "Webby Award nomination (State.com)",
       "awarder": "The Webby Awards",
-      "url": "https://winners.webbyawards.com/2015/websites-and-mobile-sites/general-websites-and-mobile-sites/community/159240/state",
-      "date": "2015"
+      "date": "2015",
+      "url": "https://winners.webbyawards.com/2015/websites-and-mobile-sites/general-websites-and-mobile-sites/community/159240/state"
     },
     {
       "title": "EMNLP speaker",
       "awarder": "EMNLP",
-      "url": "https://vimeo.com/496095722",
-      "date": "2020"
+      "date": "2020",
+      "url": "https://vimeo.com/496095722"
     },
     {
       "title": "UnlockLondon hackathon winner",
       "awarder": "UnlockLondon",
       "date": "2012"
+    }
+  ],
+  "publications": [
+    {
+      "name": "Geocoding social conversations with NLP and JavaScript",
+      "publisher": "Microsoft",
+      "releaseDate": "2017",
+      "url": "https://devblogs.microsoft.com/cse/2017/06/06/geocoding-social-conversations-nlp-javascript/"
+    },
+    {
+      "name": "Software patent US20150089409A1 - word-sense classification technique",
+      "publisher": "USPTO",
+      "releaseDate": "2013",
+      "url": "https://patents.google.com/patent/US20150089409A1/en"
     }
   ],
   "education": [
@@ -131,9 +113,41 @@
       "endDate": "2013"
     }
   ],
+  "projects": [
+    {
+      "name": "compromise",
+      "url": "https://github.com/spencermountain/compromise",
+      "startDate": "2011",
+      "highlights": [
+        "12174 GitHub stars",
+        "140 contributors",
+        "180 npm releases"
+      ]
+    },
+    {
+      "name": "spacetime",
+      "url": "https://github.com/spencermountain/spacetime",
+      "startDate": "2017",
+      "highlights": [
+        "4103 GitHub stars",
+        "79 contributors",
+        "145 npm releases"
+      ]
+    },
+    {
+      "name": "wtf_wikipedia",
+      "url": "https://github.com/spencermountain/wtf_wikipedia",
+      "startDate": "2014",
+      "highlights": [
+        "860 GitHub stars",
+        "83 contributors",
+        "145 npm releases"
+      ]
+    }
+  ],
   "meta": {
-    "canonical": "https://spencermounta.in/resume/resume.json",
+    "canonical": "https://spencermountain.dev/resume/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-10-29T12:50:02.979Z"
+    "lastModified": "2026-12-03T14:14:50.528Z"
   }
 }
