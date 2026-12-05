@@ -11,15 +11,17 @@ import Repo from './lib/Repo.vue'
 import Timeline from './lib/Timeline.vue'
 import Wires from './lib/Wires.vue'
 import CnTower from './lib/CnTower.vue'
+import Arrow from './lib/Arrow.vue'
 
 import { usePrintLinks } from './lib/printLinks.js'
-import { basics, bullets, work as jobs, projects, ai, gallery, tech, uses } from './data.js'
+import { useFocus } from './lib/focus.js'
+import { basics, bullets, work as jobs, projects, ai, gallery, tech } from './data.js'
 
 defineProps({ clip: Boolean })
 // 'spencermountain.dev', the link text for the site
 const host = new URL(basics.url).host
-// the job being hovered in the work list or the timeline - each highlights it in the other
-const active = ref(null)
+// what's hovered, and everything linked to it: a workplace, its projects + the lines between them (see lib/focus.js)
+const { focus, job, repo, item } = useFocus()
 // the photo + the site link light up together: true while either is hovered
 const me = ref(false)
 usePrintLinks()
@@ -40,24 +42,27 @@ usePrintLinks()
             <!-- right-aligned beside the name; left-aligned once it has dropped under it (head narrower than ~380px: name + gap + this) -->
             <div class="flex shrink-0 flex-col items-end @max-[380px]:items-start">
               <!-- the tower's base sits on the text's baseline. the negative top margin lets it rise into the card's top padding instead of pushing this line down -->
-              <p class="flex items-end text-sm">
+              <p class="flex items-end text-[13px] text-lighter">
                 {{ basics.location.city }}, {{ basics.location.country }}
                 <CnTower :size="30" class="-mt-4 mb-1 ml-2 rotate-355" />
               </p>
-              <!-- plain blue links: text + underline turn navy on hover. the site link also does while the photo is hovered -->
+              <!-- the site: a light link - small, plain blue, no underline. it's only underlined on hover, keyboard focus, or while the photo is hovered -->
               <a
                 :href="basics.url"
                 :data-on="me || null"
-                class="text-sm transition-colors duration-100 data-on:text-navy data-on:decoration-navy"
+                class="text-[13px] whitespace-nowrap no-underline data-on:underline data-on:decoration-blue"
                 @mouseenter="me = true"
+                @focus="me = true"
                 @mouseleave="me = false"
+                @blur="me = false"
                 >{{ host }}</a
               >
-              <!-- a hairline stroke makes it a touch bolder than the site link -->
+              <!-- the email: the one dark, heavy link up here - bold, in the name's blue, with the 'opens a link' mark, underlined on hover.
+                   the mark hangs past the right edge, so the text stays flush with the lines above -->
               <a
                 :href="`mailto:${basics.email}`"
-                class="text-sm transition-colors duration-100 [-webkit-text-stroke:0.3px] hover:text-navy hover:decoration-navy"
-                >{{ basics.email }}</a
+                class="text-[15px] font-bold whitespace-nowrap text-[#347c9e] no-underline hover:underline hover:decoration-[#347c9e] focus-visible:underline focus-visible:decoration-[#347c9e]"
+                >{{ basics.email }}<Arrow class="-mr-[7px] mb-2 -ml-[3px] size-2.5" /></a
               >
               <div class="flex gap-2">
                 <!-- <a href="https://github.com/spencermountain" class="text-sm">github.com</a> -->
@@ -71,43 +76,44 @@ usePrintLinks()
             {{ basics.intro.pre
             }}<a
               :href="basics.intro.url"
-              class="font-bold whitespace-nowrap no-underline transition-colors duration-100 hover:text-(--color-azure) hover:underline hover:decoration-(--color-azure)"
+              class="whitespace-nowrap no-underline transition-colors duration-100 hover:text-(--color-azure) focus-visible:text-(--color-azure) hover:underline focus-visible:underline hover:decoration-(--color-azure) focus-visible:decoration-(--color-azure) hover:[-webkit-text-stroke:0.6px] focus-visible:[-webkit-text-stroke:0.6px]"
               >{{ basics.intro.link }}</a
             >{{ basics.intro.post }}
           </p>
         </template>
-        <Bullets :items="bullets" class="mt-1" />
+        <Bullets :items="bullets" class="mt-1" @hover="item" />
       </Top>
 
       <!-- the wires sit behind the columns: cards (and the hovered workplace) have a background, so a line only shows in the space between -->
       <div class="relative mt-6 w-full">
-        <Wires :from="active" :to="uses[active]" />
+        <Wires :lines="focus.lines" />
         <Split class="relative z-10">
-          <template #left><Work :jobs="jobs" :active="active" @hover="active = $event" /></template>
+          <template #left><Work :jobs="jobs" :on="focus.jobs" @hover="job" /></template>
           <template #right>
             <!-- stacked (phones): as wide as a workplace + centred like them, so the two blocks line up -->
             <div class="col-left mx-auto w-[280px] max-w-full gap-2 sm:mx-0 sm:w-full">
               <!-- the negative margin eats most of the gap under the label -->
               <h2 class="-mt-1.5 -mb-1 -ml-4 text-sm text-lighter">Projects:</h2>
-              <!-- hovering a workplace lights up the projects used there (and draws a line to each) + dims the rest -->
+              <!-- a hovered workplace lights up the projects used there (and draws a line to each) + dims the rest. a hovered project does the reverse -->
               <Repo
                 v-for="p in projects"
                 :key="p.name"
                 :repo="p"
-                :lit="active ? (uses[active] || []).includes(p.name) : null"
+                :lit="focus.repos.length ? focus.repos.includes(p.name) : null"
+                @hover="repo"
               />
-              <h2 class="mt-1.5 -mb-1 -ml-4 text-sm text-lighter">AI:</h2>
-              <Links :items="ai" />
+              <h2 class="mt-1.5 -mb-1 -ml-4 text-sm text-lighter">AI involvement:</h2>
+              <Links :items="ai" @hover="item" />
             </div>
           </template>
         </Split>
       </div>
 
       <!-- auto margins: any spare height is shared equally above + below the pictures, which also pins the timeline to the bottom -->
-      <Gallery :items="gallery" class="my-auto pt-6" @hover="active = $event" />
+      <Gallery :items="gallery" class="my-auto pt-6" @hover="job" />
 
       <!-- at the bottom of the card, dipping into its bottom padding (the tech list hangs down into it) -->
-      <Timeline :jobs="jobs" :tech="tech" :active="active" class="-mb-[10px] pt-6" @hover="active = $event" />
+      <Timeline :jobs="jobs" :tech="tech" :on="focus.jobs" class="-mb-[10px] pt-6" @hover="job" />
     </Card>
   </div>
 </template>

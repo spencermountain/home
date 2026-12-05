@@ -23,14 +23,14 @@ defineEmits(['hover'])
       <div class="col-left w-[155px] shrink-0">
         <!-- the colour bar sits just under the photo, as its own rounded piece -->
         <div class="col w-full gap-0.5">
-          <!-- the photo links to the site (on screen only - see printLinks.js). hovered, or `lit`: the same soft shadow as a workplace -->
+          <!-- the photo links to the site (on screen only - see printLinks.js). hovered, or `lit`: a shadow thrown down + to the right, so the photo pops up. the pictures at the bottom use the same one -->
           <a
             :href="href"
             data-screen-link
             :data-on="lit || null"
-            class="block w-full rounded-lg transition-shadow duration-200 data-on:shadow-[0_1px_5px_rgba(0,0,0,0.16)]"
-            @mouseenter="$emit('hover', true)"
-            @mouseleave="$emit('hover', false)"
+            class="block w-full rounded-lg transition-shadow duration-150 data-on:shadow-[3px_4px_8px_rgba(0,0,0,0.22)]"
+            @mouseenter="$emit('hover', true)" @focus="$emit('hover', true)"
+            @mouseleave="$emit('hover', false)" @blur="$emit('hover', false)"
           >
             <img :src="headshot" alt="Spencer Kelly" width="155" height="155" class="aspect-square w-full rounded-lg object-cover" />
           </a>

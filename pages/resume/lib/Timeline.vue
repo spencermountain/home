@@ -5,8 +5,10 @@ import { colorAt } from '../data.js'
 import config from '../config.js'
 
 // tech: names listed between the two years
-// active: name of the job to highlight (hovered here or in the work list)
-const props = defineProps({ jobs: Array, active: String, tech: Array })
+// on: names of the jobs to highlight (hovered here, in the work list, or linked to whatever is hovered)
+const props = defineProps({ jobs: Array, on: { type: Array, default: () => [] }, tech: Array })
+// with exactly one highlighted, it also gets its name above + its start year below
+const solo = computed(() => props.on.length === 1)
 // hover: the name of the job under the mouse, or null. lets the work list light up the same job
 defineEmits(['hover'])
 
@@ -32,8 +34,8 @@ const bars = computed(() =>
     <!-- the track colour shows through wherever there was no job -->
     <div class="relative h-2 w-full">
       <div class="absolute inset-0 rounded-full bg-[#ececec]" />
-      <!-- each bar links to its workplace (on screen only - see printLinks.js). the active bar grows 2px above + below the rest, with its name above it in the same colour + its start year below it, at its left end.
-           the other bars fade while one is active -->
+      <!-- each bar links to its workplace (on screen only - see printLinks.js). a highlighted bar grows 2px above + below the rest, while the others fade.
+           when it's the only one, it also gets its name above it in the same colour + its start year below it, at its left end -->
       <a
         v-for="(b, i) in bars"
         :key="b.name"
@@ -42,27 +44,27 @@ const bars = computed(() =>
         :aria-label="b.name"
         class="absolute no-underline transition-all duration-75"
         :class="[
-          b.name === active ? '-inset-y-0.5 z-10 rounded-xs' : 'inset-y-0',
-          active && b.name !== active ? 'opacity-40' : '',
+          on.includes(b.name) ? '-inset-y-0.5 z-10 rounded-xs' : 'inset-y-0',
+          on.length && !on.includes(b.name) ? 'opacity-40' : '',
           { 'rounded-l-full': !i, 'rounded-r-full': b.to === end }
         ]"
         :style="{ left: pct(b.from - start) + '%', width: pct(b.to - b.from) + '%', background: b.color }"
-        @mouseenter="$emit('hover', b.name)"
-        @mouseleave="$emit('hover', null)"
+        @mouseenter="$emit('hover', b.name)" @focus="$emit('hover', b.name)"
+        @mouseleave="$emit('hover', null)" @blur="$emit('hover', null)"
       >
         <span
-          v-if="b.name === active"
+          v-if="solo && on[0] === b.name"
           class="absolute bottom-full left-0 mb-0.5 text-xs leading-none whitespace-nowrap"
           :style="{ color: b.color }"
           >{{ b.name }}</span
         >
         <!-- sits on the same line as the first + last year, which hide to make way for it -->
-        <Year v-if="b.name === active" class="absolute top-full left-0 mt-0.5 text-xs whitespace-nowrap">{{ b.year }}</Year>
+        <Year v-if="solo && on[0] === b.name" class="absolute top-full left-0 mt-0.5 text-xs whitespace-nowrap">{{ b.year }}</Year>
       </a>
     </div>
-    <!-- first + last year tucked under each end (hidden while a bar is active + showing its own start year), with any marks from config centred on their date -->
+    <!-- first + last year tucked under each end (hidden while a single bar is showing its own start year), with any marks from config centred on their date -->
     <div class="row-spread relative w-full text-xs">
-      <Year class="transition-opacity duration-75" :class="{ 'opacity-0': active }">{{ Math.floor(start) }}</Year>
+      <Year class="transition-opacity duration-75" :class="{ 'opacity-0': solo }">{{ Math.floor(start) }}</Year>
       <Year
         v-for="m in config.marks"
         :key="m.label"
@@ -70,7 +72,7 @@ const bars = computed(() =>
         :style="{ left: pct(num(m.date) - start) + '%' }"
         >{{ m.label }}</Year
       >
-      <Year class="transition-opacity duration-75" :class="{ 'opacity-0': active }">{{ Math.floor(end) }}</Year>
+      <Year class="transition-opacity duration-75" :class="{ 'opacity-0': solo }">{{ Math.floor(end) }}</Year>
     </div>
     <!-- a small pale list of technologies after a tilted heart, on its own line under the years, so it has the full width before it wraps.
          phones (stacked layout, no page to fit): more room above it + between its lines. text-balance folds it into even rows when it wraps.

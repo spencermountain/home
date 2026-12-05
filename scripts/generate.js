@@ -119,7 +119,7 @@ const attach = (str, name, mimeType, description) =>
     afRelationship: AFRelationship.Data
   })
 await attach(jsonResume, 'resume.json', 'application/json', 'JSON Resume v1.0.0 (jsonresume.org)')
-await attach(jsonLd, 'resume.jsonld', 'application/ld+json', 'schema.org Person (JSON-LD)')
+await attach(jsonLd, 'resume.jsonld', 'application/ld+json', 'schema.org ProfilePage + Person (JSON-LD)')
 
 const bytes = await pdf.save()
 const out = args.out ? [args.out] : config.out

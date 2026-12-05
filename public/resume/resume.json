@@ -109,41 +109,35 @@
       "url": "https://winners.webbyawards.com/2015/websites-and-mobile-sites/general-websites-and-mobile-sites/community/159240/state"
     }
   ],
+  "skills": [
+    {
+      "name": "Technologies",
+      "keywords": ["nodejs", "duckdb", "svelte", "typescript", "wasm", "rust", "ffmpeg", "vue3", "d3", "react"]
+    }
+  ],
   "projects": [
     {
       "name": "compromise",
       "url": "https://github.com/spencermountain/compromise",
       "startDate": "2011",
-      "highlights": [
-        "12174 GitHub stars",
-        "140 contributors",
-        "180 npm releases"
-      ]
+      "highlights": ["12174 GitHub stars", "140 contributors", "180 npm releases"]
     },
     {
       "name": "spacetime",
       "url": "https://github.com/spencermountain/spacetime",
       "startDate": "2017",
-      "highlights": [
-        "4103 GitHub stars",
-        "79 contributors",
-        "145 npm releases"
-      ]
+      "highlights": ["4103 GitHub stars", "79 contributors", "145 npm releases"]
     },
     {
       "name": "wtf_wikipedia",
       "url": "https://github.com/spencermountain/wtf_wikipedia",
       "startDate": "2014",
-      "highlights": [
-        "860 GitHub stars",
-        "83 contributors",
-        "145 npm releases"
-      ]
+      "highlights": ["860 GitHub stars", "83 contributors", "145 npm releases"]
     }
   ],
   "meta": {
     "canonical": "https://spencermountain.dev/resume/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-05T16:38:45.616Z"
+    "lastModified": "2026-12-05T19:58:19.968Z"
   }
 }

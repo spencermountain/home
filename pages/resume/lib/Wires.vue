@@ -1,11 +1,13 @@
 <script setup>
-// swooping lines from the hovered workplace to the projects used there: from the middle of the workplace's right edge to the middle of each project's left edge,
+// swooping lines between workplaces + the projects used there: from the middle of a workplace's right edge to the middle of each project's left edge,
 // so the whole curve is visible in the space between the columns.
 // sits behind the columns: it finds `[data-job]` + `[data-repo]` elements inside its parent, which must be `relative`.
-// from: a workplace name (or null). to: names of its projects
-const props = defineProps({ from: String, to: Array })
+// lines: [[workplace name, project name], ...] to draw - empty for none
+const props = defineProps({ lines: { type: Array, default: () => [] } })
 
 // -- tunables --
+// how see-through the lines are (they are the light blue, --color-sky)
+const opacity = 0.45 // matches the outline of a highlighted workplace (lib/Work.vue)
 const bend = 0.5 // how far along the way across the curve turns: 0.5 is a symmetric s-curve, like a sankey link
 
 const svg = ref(null)
@@ -23,14 +25,16 @@ const swoop = ([ax, ay], [bx, by]) => {
 }
 
 watch(
-  () => props.from,
-  (name) => {
-    if (!name) return
+  () => props.lines,
+  (lines) => {
+    if (!lines.length) return
     const root = svg.value.parentElement
     const box = svg.value.getBoundingClientRect()
-    const job = root.querySelector(`[data-job="${name}"]`)
-    const repos = (props.to || []).map((r) => root.querySelector(`[data-repo="${r}"]`)).filter(Boolean)
-    paths.value = job ? repos.map((r) => swoop(edge(job, box, 'right'), edge(r, box, 'left'))) : []
+    const find = (attr, name) => root.querySelector(`[data-${attr}="${name}"]`)
+    paths.value = lines
+      .map(([job, repo]) => [find('job', job), find('repo', repo)])
+      .filter(([a, b]) => a && b)
+      .map(([a, b]) => swoop(edge(a, box, 'right'), edge(b, box, 'left')))
   }
 )
 </script>
@@ -40,9 +44,9 @@ watch(
   <svg
     ref="svg"
     class="pointer-events-none absolute inset-0 hidden size-full overflow-visible transition-opacity duration-150 sm:block print:hidden"
-    :class="from ? 'opacity-100' : 'opacity-0'"
+    :class="lines.length ? 'opacity-100' : 'opacity-0'"
     aria-hidden="true"
   >
-    <path v-for="d in paths" :key="d" :d="d" fill="none" stroke="var(--color-sky)" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path v-for="d in paths" :key="d" :d="d" fill="none" stroke="var(--color-sky)" :stroke-opacity="opacity" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
 </template>

@@ -6,8 +6,7 @@
   --color-foreground: #faf9f9;
   --color-white: #fff;
   --color-blue: #1c75a0;
-  --color-navy: #1c4e88; /* hover colour for the plain blue links (site, email) */
-  --color-azure: #0560a3; /* hover colour for the bold blue links (nlp-compromise, project names) + workplace names. not in the site theme, so use as text-(--color-azure) */
+  --color-azure: #0560a3; /* hover colour for the blue links (site, email, nlp-compromise, project names) + workplace names. not in the site theme, so use as text-(--color-azure) */
   --color-sky: #64adca; /* lighter blue: picture description hover + project card hover border. use as text-(--color-sky) */
   --color-yellow: #f3e470; /* github stars */
 
@@ -16,7 +15,7 @@
   --color-darker: #2e3037;
   --color-black: #41434c;
   --color-lighter: #777a88;
-  --color-lightest: #b4b6c0;
+  --color-lightest: #a2a5b1;
 
   /* fonts (@font-face in fonts.css). these re-point font-mono / font-sans / font-serif on the resume only.
      swap a family by moving the comment */

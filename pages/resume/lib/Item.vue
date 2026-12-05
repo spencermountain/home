@@ -19,7 +19,7 @@ const cut = computed(() => props.item.text.lastIndexOf(' ') + 1)
     <span class="print:min-w-0">
       <span v-if="item.pre" class="mr-1 text-xs text-lighter">{{ item.pre.trim() }}</span>
       <component :is="item.link ? 'a' : 'span'" :href="item.link || null" class="group text-black no-underline">
-        <span :class="{ 'transition-colors duration-100 group-hover:text-blue group-hover:underline group-hover:decoration-blue group-hover:[-webkit-text-stroke:0.4px]': item.link }">{{ item.text.slice(0, cut) }}<span class="whitespace-nowrap">{{ item.text.slice(cut) }}<Arrow v-if="item.link" class="mb-2 -ml-[3px] size-2.5 text-blue" /></span></span>
+        <span :class="{ 'transition-colors duration-100 group-hover:text-blue group-focus-visible:text-blue group-hover:underline group-focus-visible:underline group-hover:decoration-blue group-focus-visible:decoration-blue group-hover:[-webkit-text-stroke:0.4px] group-focus-visible:[-webkit-text-stroke:0.4px]': item.link }">{{ item.text.slice(0, cut) }}<span class="whitespace-nowrap">{{ item.text.slice(cut) }}<Arrow v-if="item.link" class="mb-2 -ml-[3px] size-2.5 text-blue" /></span></span>
       </component>
     </span>
     <span v-if="item.year" class="ml-1 max-[789px]:hidden print:h-0 print:translate-y-px"><Year class="text-xs">{{ item.year }}</Year></span>

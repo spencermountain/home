@@ -22,6 +22,8 @@ useHead({
     { property: 'og:title', content: title },
     { property: 'og:description', content: basics.summary },
     { property: 'og:url', content: new URL('/resume/', basics.url).href },
+    { property: 'og:site_name', content: new URL(basics.url).host },
+    { property: 'og:locale', content: config.lang.replace('-', '_') },
     { property: 'profile:first_name', content: basics.name.split(' ')[0] },
     { property: 'profile:last_name', content: basics.name.split(' ').at(-1) },
     { property: 'profile:username', content: basics.profiles[0].username }
@@ -31,7 +33,7 @@ useHead({
     { rel: 'alternate', type: 'application/pdf', href: config.pdf, title: 'Resume (PDF)' },
     { rel: 'alternate', type: 'application/json', href: '/resume/resume.json', title: 'JSON Resume' }
   ],
-  // schema.org Person, the structured data most parsers look for
+  // schema.org ProfilePage + Person, the structured data most parsers look for
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(toJsonLd()) }]
 })
 // tertiary ghost button: no fill. on hover: a faint fill, the icon turns blue + grows a touch. each use sets its own size.

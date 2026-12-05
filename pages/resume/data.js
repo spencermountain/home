@@ -76,6 +76,7 @@ export const bullets = [
   },
   {
     text: 'Webby Nominee',
+    job: 'State.com',
     year: 2015,
     link: 'https://winners.webbyawards.com/2015/websites-and-mobile-sites/general-websites-and-mobile-sites/community/159240/state',
     section: 'awards',
@@ -190,23 +191,49 @@ export const projects = [
 ]
 
 // -- ai list --
-// the 'AI:' list, under the projects
+// the 'AI:' list, under the projects. `project` links a bullet to a project, for the hover highlights.
+// like the top bullets, `section` + `json` feed the machine-readable exports (lib/schema.js)
 export const ai = [
-  { text: 'Cited in Tensorflow paper', year: 2019, link: 'https://arxiv.org/abs/1901.05350' },
-  { text: 'EMNLP 2020 speaker', year: null, link: 'https://vimeo.com/496095722' },
+  {
+    text: 'Cited in Tensorflow paper',
+    project: 'compromise',
+    year: 2019,
+    link: 'https://arxiv.org/abs/1901.05350',
+    section: 'publications',
+    json: { name: 'compromise cited in a TensorFlow paper', publisher: 'arXiv' }
+  },
+  {
+    text: 'EMNLP 2020 speaker',
+    project: 'compromise',
+    year: null,
+    link: 'https://vimeo.com/496095722',
+    section: 'awards',
+    json: { title: 'EMNLP 2020 speaker', awarder: 'EMNLP', date: '2020' }
+  },
   {
     text: 'Glitch-token affecting GPT-2 and Cohere',
+    project: 'wtf_wikipedia',
     year: 2024,
-    link: 'https://cohere.com/research/papers/fishing-for-magikarp-automatically-detecting-under-trained-tokens-in-large-language-models-2024-05-08'
+    link: 'https://cohere.com/research/papers/fishing-for-magikarp-automatically-detecting-under-trained-tokens-in-large-language-models-2024-05-08',
+    section: 'publications',
+    json: { name: 'Glitch-token affecting GPT-2 and Cohere', publisher: 'Cohere' }
   },
 
   {
     text: 'Microsoft frontier profile',
+    project: 'compromise',
     year: 2017,
     link: 'https://devblogs.microsoft.com/frontier-engineering/geocoding-social-conversations-nlp-javascript/',
+    section: 'publications',
     json: { name: 'Geocoding social conversations with NLP and JavaScript', publisher: 'Microsoft' }
   },
-  { text: 'Fine-tuning and toy-models', year: 2025, link: 'https://huggingface.co/spencermountain' }
+  {
+    text: 'Fine-tuning and toy-models',
+    year: 2025,
+    link: 'https://huggingface.co/spencermountain',
+    section: 'projects',
+    json: { name: 'Fine-tuning and toy-models', description: 'Models on Hugging Face' }
+  }
 ]
 
 // -- pictures --
@@ -262,7 +289,8 @@ export const gallery = [
   }
 ]
 
-// which projects were used at each workplace: hovering a workplace highlights them. names as in `work` + `projects`
+// which projects were used at each workplace: hovering a workplace highlights them, and hovering a project highlights its workplaces.
+// a bullet can join in with `project: 'compromise'` or `job: 'State.com'`, and a picture with `job`. names as in `work` + `projects`
 export const uses = {
   'City of Toronto': ['spacetime'],
   Fluent: ['compromise'],
@@ -273,7 +301,7 @@ export const uses = {
 }
 
 // technologies i like to use, listed small under the timeline. also exported as JSON Resume `skills` + schema.org `knowsAbout`
-export const tech = ['nodejs', 'duckdb', 'rust', 'svelte', 'wasm', 'typescript', 'ffmpeg', 'vue3', 'd3', 'react']
+export const tech = ['nodejs', 'duckdb', 'svelte', 'typescript', 'rust', 'wasm', 'ffmpeg', 'vue', 'd3', 'react']
 
 // -- colours --
 // one hex per line. they colour the work history in order (dots + timeline bars), and draw left-to-right in the bar under the photo.
