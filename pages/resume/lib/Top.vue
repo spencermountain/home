@@ -5,6 +5,11 @@ import headshot from '~/assets/headshot-small.webp'
 import Strip from './Strip.vue'
 import { widths } from './widths.js'
 import { colors, sizes, ratio } from '../data.js'
+
+// href: where a click on the photo goes. lit: show the photo as hovered (set while the site link is hovered)
+defineProps({ href: String, lit: Boolean })
+// hover: true while the mouse is over the photo, so the page can light up the site link too
+defineEmits(['hover'])
 </script>
 
 <template>
@@ -18,13 +23,17 @@ import { colors, sizes, ratio } from '../data.js'
       <div class="col-left w-[155px] shrink-0">
         <!-- the colour bar sits just under the photo, as its own rounded piece -->
         <div class="col w-full gap-0.5">
-          <img
-            :src="headshot"
-            alt="Spencer Kelly"
-            width="155"
-            height="155"
-            class="aspect-square w-full rounded-lg object-cover"
-          />
+          <!-- the photo links to the site (on screen only - see printLinks.js). hovered, or `lit`: the same soft shadow as a workplace -->
+          <a
+            :href="href"
+            data-screen-link
+            :data-on="lit || null"
+            class="block w-full rounded-lg transition-shadow duration-200 data-on:shadow-[0_1px_5px_rgba(0,0,0,0.16)]"
+            @mouseenter="$emit('hover', true)"
+            @mouseleave="$emit('hover', false)"
+          >
+            <img :src="headshot" alt="Spencer Kelly" width="155" height="155" class="aspect-square w-full rounded-lg object-cover" />
+          </a>
           <Strip class="rounded-full" :colors="colors" :widths="widths(colors.length, sizes, ratio)" />
         </div>
       </div>

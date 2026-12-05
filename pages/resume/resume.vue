@@ -20,6 +20,8 @@ defineProps({ clip: Boolean })
 const host = new URL(basics.url).host
 // the job being hovered in the work list or the timeline - each highlights it in the other
 const active = ref(null)
+// the photo + the site link light up together: true while either is hovered
+const me = ref(false)
 usePrintLinks()
 </script>
 
@@ -27,7 +29,7 @@ usePrintLinks()
   <!-- the printable resume, on its own. takes all the width it's given -->
   <div class="resume-theme col w-full grow font-(family-name:--font-body) text-black">
     <Card :clip="clip">
-      <Top>
+      <Top :href="basics.url" :lit="me" @hover="me = $event">
         <!-- two columns: name + subtitle on the left, location, site + email on the right. the location drops under the name when squeezed -->
         <template #head>
           <div class="flex w-full flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -42,10 +44,13 @@ usePrintLinks()
                 {{ basics.location.city }}, {{ basics.location.country }}
                 <CnTower :size="30" class="-mt-4 mb-1 ml-2 rotate-355" />
               </p>
-              <!-- plain blue links: text + underline turn navy on hover -->
+              <!-- plain blue links: text + underline turn navy on hover. the site link also does while the photo is hovered -->
               <a
                 :href="basics.url"
-                class="text-sm transition-colors duration-100 hover:text-navy hover:decoration-navy"
+                :data-on="me || null"
+                class="text-sm transition-colors duration-100 data-on:text-navy data-on:decoration-navy"
+                @mouseenter="me = true"
+                @mouseleave="me = false"
                 >{{ host }}</a
               >
               <!-- a hairline stroke makes it a touch bolder than the site link -->
