@@ -40,7 +40,7 @@ usePrintLinks()
               <!-- the tower's base sits on the text's baseline. the negative top margin lets it rise into the card's top padding instead of pushing this line down -->
               <p class="flex items-end text-sm">
                 {{ basics.location.city }}, {{ basics.location.country }}
-                <CnTower :size="28" class="-mt-4 mb-1 ml-2 rotate-355" />
+                <CnTower :size="30" class="-mt-4 mb-1 ml-2 rotate-355" />
               </p>
               <!-- plain blue links: text + underline turn navy on hover -->
               <a
@@ -76,26 +76,26 @@ usePrintLinks()
 
       <!-- the wires sit behind the columns: cards (and the hovered workplace) have a background, so a line only shows in the space between -->
       <div class="relative mt-6 w-full">
-      <Wires :from="active" :to="uses[active]" />
-      <Split class="relative z-10">
-        <template #left><Work :jobs="jobs" :active="active" @hover="active = $event" /></template>
-        <template #right>
-          <!-- stacked (phones): as wide as a workplace + centred like them, so the two blocks line up -->
-          <div class="col-left mx-auto w-[280px] max-w-full gap-2 sm:mx-0 sm:w-full">
-            <!-- the negative margin eats most of the gap under the label -->
-            <h2 class="-mt-1.5 -mb-1 -ml-2 text-sm text-lighter">Projects:</h2>
-            <!-- hovering a workplace lights up the projects used there (and draws a line to each) + dims the rest -->
-            <Repo
-              v-for="p in projects"
-              :key="p.name"
-              :repo="p"
-              :lit="active ? (uses[active] || []).includes(p.name) : null"
-            />
-            <h2 class="mt-1.5 -mb-1 -ml-2 text-sm text-lighter">AI:</h2>
-            <Links :items="ai" />
-          </div>
-        </template>
-      </Split>
+        <Wires :from="active" :to="uses[active]" />
+        <Split class="relative z-10">
+          <template #left><Work :jobs="jobs" :active="active" @hover="active = $event" /></template>
+          <template #right>
+            <!-- stacked (phones): as wide as a workplace + centred like them, so the two blocks line up -->
+            <div class="col-left mx-auto w-[280px] max-w-full gap-2 sm:mx-0 sm:w-full">
+              <!-- the negative margin eats most of the gap under the label -->
+              <h2 class="-mt-1.5 -mb-1 -ml-4 text-sm text-lighter">Projects:</h2>
+              <!-- hovering a workplace lights up the projects used there (and draws a line to each) + dims the rest -->
+              <Repo
+                v-for="p in projects"
+                :key="p.name"
+                :repo="p"
+                :lit="active ? (uses[active] || []).includes(p.name) : null"
+              />
+              <h2 class="mt-1.5 -mb-1 -ml-4 text-sm text-lighter">AI:</h2>
+              <Links :items="ai" />
+            </div>
+          </template>
+        </Split>
       </div>
 
       <!-- auto margins: any spare height is shared equally above + below the pictures, which also pins the timeline to the bottom -->

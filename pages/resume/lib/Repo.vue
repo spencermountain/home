@@ -10,7 +10,7 @@ const short = (n) => (n >= 1e4 ? Math.round(n / 1e3) + 'k' : n >= 1e3 ? (n / 1e3
 
 <template>
   <!-- github project. the whole card is the link: title darkens, shadow deepens + a light-blue outline fades in on hover (an outline, so nothing shifts). print: a border instead of the shadow -->
-  <a :href="repo.url" :data-repo="repo.name" :class="{ 'opacity-60': lit === false }" class="group col-left w-full max-w-[250px] gap-1 rounded-lg bg-white p-3 text-black no-underline shadow-sm outline-1 outline-transparent transition-[box-shadow,outline-color,opacity] duration-150 hover:shadow-md hover:outline-(--color-sky) print:border print:border-lightest print:shadow-none">
+  <a :href="repo.url" :data-repo="repo.name" :class="{ 'opacity-75': lit === false }" class="group col-left w-full max-w-[250px] gap-1 rounded-lg bg-white p-3 text-black no-underline shadow-sm outline-1 outline-transparent transition-[box-shadow,outline-color,opacity] duration-150 hover:shadow-md hover:outline-(--color-sky) print:border print:border-lightest print:shadow-none">
     <!-- top row: name, stars, then its age in years pushed right -->
     <div class="flex w-full items-center gap-2">
       <h3 class="min-w-0 font-bold text-blue transition-colors duration-100 group-hover:text-(--color-azure)">{{ repo.name }}</h3>
