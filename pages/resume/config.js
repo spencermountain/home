@@ -19,9 +19,10 @@ export default {
   // card padding on screen - tighter than the print margin
   pad: { y: '1.25rem', x: '1.5rem' },
 
-  // -- two-column section: left column is `ratio` times wider than the right (golden ratio) --
+  // -- two-column section: left column is `ratio` times wider than the right.
+  // 1.618 is the golden ratio; 1.33 is the least that still fits a 360px workplace on the left in print --
   // minHeight reserves empty space under the columns. 0 lets the picture row sit right below them
-  split: { ratio: 1.618, minHeight: '0px' }
+  split: { ratio: 1.33, minHeight: '0px' }
 
   // -- timeline: labels under the bar, centred on a date --
   // marks: [{ date: '2016-07', label: 'turned 30' }]

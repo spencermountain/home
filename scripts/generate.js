@@ -10,7 +10,7 @@ import { join, extname } from 'node:path'
 import { chromium } from 'playwright'
 import { PDFDocument, PDFName, AFRelationship } from 'pdf-lib'
 import config from '../pages/resume/config.js'
-import { basics, keywords } from '../pages/resume/data/basics.js'
+import { basics, keywords } from '../pages/resume/data.js'
 import { toJsonResume, toJsonLd } from '../pages/resume/lib/schema.js'
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')))

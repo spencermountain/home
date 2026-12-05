@@ -4,7 +4,7 @@ import config from './config.js'
 import NavBar from './lib/NavBar.vue'
 import FootBar from './lib/FootBar.vue'
 import Resume from './resume.vue'
-import { basics, keywords } from './data/basics.js'
+import { basics, keywords } from './data.js'
 import { toJsonLd } from './lib/schema.js'
 
 const clip = false // cut the card at one A4 page

@@ -1,11 +1,8 @@
-// machine-readable exports of the files in ../data:
+// machine-readable exports of ../data.js:
 //  - JSON Resume v1 (https://jsonresume.org/schema) - embedded in the pdf + served as resume.json
 //  - schema.org Person as JSON-LD - in the page <head> + embedded in the pdf
 // relative imports only: scripts/generate.js runs this in node too
-import { basics, keywords } from '../data/basics.js'
-import work from '../data/work-history.js'
-import bullets from '../data/bullets.js'
-import projects from '../data/projects.js'
+import { basics, keywords, work, bullets, projects } from '../data.js'
 
 // which date field each JSON Resume section uses
 const dateField = { awards: 'date', publications: 'releaseDate', education: 'endDate' }

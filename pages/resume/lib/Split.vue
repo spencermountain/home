@@ -9,10 +9,10 @@ const { ratio, minHeight } = config.split
   <section class="flex w-full flex-col items-stretch gap-6 sm:flex-row sm:gap-0" :style="{ minHeight }">
     <!-- padding sits on the inner divs, so it can't skew the ratio -->
     <div class="min-w-0 sm:basis-0" :style="{ flexGrow: ratio }">
-      <div class="col-left sm:pr-6"><slot name="left" /></div>
+      <div class="col-left sm:pr-3"><slot name="left" /></div>
     </div>
     <div class="min-w-0 sm:basis-0" :style="{ flexGrow: 1 }">
-      <div class="col-left sm:pl-6"><slot name="right" /></div>
+      <div class="col-left sm:pl-3"><slot name="right" /></div>
     </div>
   </section>
 </template>

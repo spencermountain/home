@@ -9,12 +9,7 @@ import Gallery from './lib/Gallery.vue'
 import Work from './lib/Work.vue'
 import Repo from './lib/Repo.vue'
 import Timeline from './lib/Timeline.vue'
-import { basics } from './data/basics.js'
-import bullets from './data/bullets.js'
-import jobs from './data/work-history.js'
-import projects from './data/projects.js'
-import ai from './data/ai.js'
-import gallery from './data/gallery.js'
+import { basics, bullets, work as jobs, projects, ai, gallery } from './data.js'
 
 defineProps({ clip: Boolean })
 // 'spencermountain.dev', the link text for the site
@@ -27,18 +22,20 @@ const active = ref(null)
   <!-- the printable resume, on its own. takes all the width it's given -->
   <div class="resume-theme col w-full grow font-(family-name:--font-body) text-black">
     <Card :clip="clip">
-      <Top :email="basics.email">
-        <!-- two columns: name + subtitle on the left, location on the right. the location drops under the name when squeezed -->
+      <Top>
+        <!-- two columns: name + subtitle on the left, location, site + email on the right. the location drops under the name when squeezed -->
         <template #head>
           <div class="flex w-full flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div class="col-left">
-            <h1 class="text-3xl font-bold text-[#347c9e]">{{ basics.name }}</h1>
+            <h1 class="mt-[5px] text-3xl font-bold text-[#347c9e]">{{ basics.name }}</h1>
             <p class="font-light">{{ basics.label }}</p>
           </div>
-          <!-- right-aligned beside the name; left-aligned once it has dropped under it (head narrower than ~310px: name + gap + this) -->
-          <div class="flex shrink-0 flex-col items-end @max-[309px]:items-start">
+          <!-- right-aligned beside the name; left-aligned once it has dropped under it (head narrower than ~380px: name + gap + this) -->
+          <div class="flex shrink-0 flex-col items-end @max-[380px]:items-start">
             <p class="text-sm">{{ basics.location.city }}, {{ basics.location.country }}</p>
             <a :href="basics.url" class="text-sm">{{ host }}</a>
+            <!-- a hairline stroke makes it a touch bolder than the site link -->
+            <a :href="`mailto:${basics.email}`" class="text-sm [-webkit-text-stroke:0.3px]">{{ basics.email }}</a>
             <div class="flex gap-2">
               <!-- <a href="https://github.com/spencermountain" class="text-sm">github.com</a> -->
               <!-- <a href="https://tangled.org/spencermountain.dev" class="text-sm">tangled.org</a> -->
@@ -70,8 +67,8 @@ const active = ref(null)
 
       <Gallery :items="gallery" class="mt-6" />
 
-      <!-- pinned to the bottom of the card -->
-      <Timeline :jobs="jobs" :active="active" class="mt-auto pt-6" @hover="active = $event" />
+      <!-- pinned to the bottom of the card, dipping a little into its bottom padding -->
+      <Timeline :jobs="jobs" :active="active" class="mt-auto -mb-2 pt-6" @hover="active = $event" />
     </Card>
   </div>
 </template>

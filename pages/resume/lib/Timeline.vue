@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import Year from './Year.vue'
-import { colorAt } from '../data/palette.js'
+import { colorAt } from '../data.js'
 import config from '../config.js'
 
 // active: name of the job to highlight (hovered here or in the work list)
