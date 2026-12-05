@@ -11,7 +11,6 @@ import Repo from './lib/Repo.vue'
 import Timeline from './lib/Timeline.vue'
 import Wires from './lib/Wires.vue'
 import CnTower from './lib/CnTower.vue'
-import Arrow from './lib/Arrow.vue'
 
 import { usePrintLinks } from './lib/printLinks.js'
 import { useFocus } from './lib/focus.js'
@@ -42,7 +41,7 @@ usePrintLinks()
             <!-- right-aligned beside the name; left-aligned once it has dropped under it (head narrower than ~380px: name + gap + this) -->
             <div class="flex shrink-0 flex-col items-end @max-[380px]:items-start">
               <!-- the tower's base sits on the text's baseline. the negative top margin lets it rise into the card's top padding instead of pushing this line down -->
-              <p class="flex items-end text-[13px] text-lighter">
+              <p class="flex items-end text-[0.8rem] text-lighter">
                 {{ basics.location.city }}, {{ basics.location.country }}
                 <CnTower :size="30" class="-mt-4 mb-1 ml-2 rotate-355" />
               </p>
@@ -57,12 +56,11 @@ usePrintLinks()
                 @blur="me = false"
                 >{{ host }}</a
               >
-              <!-- the email: the one dark, heavy link up here - bold, in the name's blue, with the 'opens a link' mark, underlined on hover.
-                   the mark hangs past the right edge, so the text stays flush with the lines above -->
+              <!-- the email: the one dark, heavy link up here - bold, in the name's blue, underlined on hover -->
               <a
                 :href="`mailto:${basics.email}`"
                 class="text-[15px] font-bold whitespace-nowrap text-[#347c9e] no-underline hover:underline hover:decoration-[#347c9e] focus-visible:underline focus-visible:decoration-[#347c9e]"
-                >{{ basics.email }}<Arrow class="-mr-[7px] mb-2 -ml-[3px] size-2.5" /></a
+                >{{ basics.email }}</a
               >
               <div class="flex gap-2">
                 <!-- <a href="https://github.com/spencermountain" class="text-sm">github.com</a> -->

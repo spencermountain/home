@@ -23,11 +23,11 @@ const short = (n) => (n >= 1e4 ? Math.round(n / 1e3) + 'k' : n >= 1e3 ? (n / 1e3
       </span>
       <span class="ml-auto shrink-0 text-xs" :title="`since ${repo.since}`"><span class="mr-0.5 text-[11px] text-lightest">&gt;</span>{{ age }} years</span>
     </div>
-    <!-- bottom row, set down a little: two equal, centred callouts - a larger number with a smaller label, set a touch below its baseline -->
+    <!-- bottom row, set down a little: two equal, centred callouts - a larger number (in the in-between grey) with a smaller label, tucked in towards it: a touch left + below its baseline. the '+' is small + raised, most of the way to a superscript -->
     <div class="row mt-1 w-full">
       <div v-for="k in ['contributors', 'releases']" :key="k" class="flex flex-1 basis-0 items-baseline justify-center gap-1 leading-tight">
-        <span class="text-[1.1rem]">{{ repo[k] }}{{ plus[k] }}</span>
-        <span class="translate-y-[1.5px] text-xs">{{ k }}</span>
+        <span class="text-[1.1rem] text-(--color-mid)">{{ repo[k] }}<span v-if="plus[k]" class="relative -top-[5px] ml-px text-[0.75em]">{{ plus[k] }}</span></span>
+        <span class="-translate-x-[2px] translate-y-[2.5px] text-xs">{{ k }}</span>
       </div>
     </div>
   </a>

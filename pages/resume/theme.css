@@ -14,6 +14,7 @@
   --color-darkest: #1d1e23;
   --color-darker: #2e3037;
   --color-black: #41434c;
+  --color-mid: #5c5f6a; /* half-way between black + lighter: the numbers on a project card. not in the site theme, so use as text-(--color-mid) */
   --color-lighter: #777a88;
   --color-lightest: #a2a5b1;
 
