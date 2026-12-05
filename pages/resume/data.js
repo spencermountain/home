@@ -192,8 +192,8 @@ export const projects = [
 // -- ai list --
 // the 'AI:' list, under the projects
 export const ai = [
-  { text: 'Cited in Tensorflow.js paper', year: 2019, link: 'https://arxiv.org/abs/1901.05350' },
-  { text: 'EMNLP speaker', year: 2020, link: 'https://vimeo.com/496095722' },
+  { text: 'Cited in Tensorflow paper', year: 2019, link: 'https://arxiv.org/abs/1901.05350' },
+  { text: 'EMNLP 2020 speaker', year: null, link: 'https://vimeo.com/496095722' },
   {
     text: 'Glitch-token affecting GPT-2 and Cohere',
     year: 2024,
@@ -201,12 +201,12 @@ export const ai = [
   },
 
   {
-    text: 'Microsoft frontier-engineering profile',
+    text: 'Microsoft frontier profile',
     year: 2017,
     link: 'https://devblogs.microsoft.com/frontier-engineering/geocoding-social-conversations-nlp-javascript/',
     json: { name: 'Geocoding social conversations with NLP and JavaScript', publisher: 'Microsoft' }
   },
-  { text: 'Fine-tuner and toy-modeller', year: 2025, link: 'https://huggingface.co/spencermountain' }
+  { text: 'Fine-tuning and toy-models', year: 2025, link: 'https://huggingface.co/spencermountain' }
 ]
 
 // -- pictures --
@@ -256,6 +256,16 @@ export const gallery = [
     link: 'https://toronto.cityhallwatcher.com/p/chw196'
   }
 ]
+
+// which projects were used at each workplace: hovering a workplace highlights them. names as in `work` + `projects`
+export const uses = {
+  'City of Toronto': ['spacetime'],
+  Fluent: ['compromise'],
+  'MBI Health': ['compromise', 'wtf_wikipedia'],
+  'Small Wins': ['compromise', 'spacetime'],
+  Govinvest: ['spacetime'],
+  'State.com': ['compromise']
+}
 
 // technologies i like to use, listed small under the timeline. also exported as JSON Resume `skills` + schema.org `knowsAbout`
 export const tech = ['nodejs', 'duckdb', 'rust', 'svelte', 'wasm', 'typescript', 'ffmpeg', 'vue3', 'd3', 'react']

@@ -10,7 +10,7 @@ import Work from './lib/Work.vue'
 import Repo from './lib/Repo.vue'
 import Timeline from './lib/Timeline.vue'
 import { usePrintLinks } from './lib/printLinks.js'
-import { basics, bullets, work as jobs, projects, ai, gallery, tech } from './data.js'
+import { basics, bullets, work as jobs, projects, ai, gallery, tech, uses } from './data.js'
 
 defineProps({ clip: Boolean })
 // 'spencermountain.dev', the link text for the site
@@ -59,20 +59,22 @@ usePrintLinks()
         <template #left><Work :jobs="jobs" :active="active" @hover="active = $event" /></template>
         <template #right>
           <!-- stacked (phones): as wide as a workplace + centred like them, so the two blocks line up -->
-          <div class="col-left mx-auto w-[280px] max-w-full gap-3 sm:mx-0 sm:w-full">
+          <div class="col-left mx-auto w-[280px] max-w-full gap-2 sm:mx-0 sm:w-full">
             <!-- the negative margin eats most of the gap under the label -->
-            <h2 class="-mt-1.5 -mb-2 text-sm text-lighter">Projects:</h2>
-            <Repo v-for="p in projects" :key="p.name" :repo="p" />
-            <h2 class="mt-0.5 -mb-2 text-sm text-lighter">AI:</h2>
+            <h2 class="-mt-1.5 -mb-1 text-sm text-lighter">Projects:</h2>
+            <!-- hovering a workplace lights up the projects used there + dims the rest -->
+            <Repo v-for="p in projects" :key="p.name" :repo="p" :lit="active ? (uses[active] || []).includes(p.name) : null" />
+            <h2 class="mt-1.5 -mb-1 text-sm text-lighter">AI:</h2>
             <Links :items="ai" />
           </div>
         </template>
       </Split>
 
-      <Gallery :items="gallery" class="mt-6" />
+      <!-- auto margins: any spare height is shared equally above + below the pictures, which also pins the timeline to the bottom -->
+      <Gallery :items="gallery" class="my-auto pt-6" />
 
-      <!-- pinned to the bottom of the card, dipping into its bottom padding (the tech list hangs down into it) -->
-      <Timeline :jobs="jobs" :tech="tech" :active="active" class="mt-auto -mb-[15px] pt-6" @hover="active = $event" />
+      <!-- at the bottom of the card, dipping into its bottom padding (the tech list hangs down into it) -->
+      <Timeline :jobs="jobs" :tech="tech" :active="active" class="-mb-[10px] pt-6" @hover="active = $event" />
     </Card>
   </div>
 </template>

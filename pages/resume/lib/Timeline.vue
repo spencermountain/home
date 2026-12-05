@@ -21,7 +21,7 @@ const pct = (n) => (100 * n) / (end.value - start.value)
 // one bar per job, in its list colour. where two jobs overlap, the one that started later sits on top
 const bars = computed(() =>
   props.jobs
-    .map((j, i) => ({ name: j.name, color: colorAt(i), from: num(j.startDate), to: num(j.endDate) }))
+    .map((j, i) => ({ name: j.name, url: j.url, color: colorAt(i), from: num(j.startDate), to: num(j.endDate) }))
     .sort((a, b) => a.from - b.from)
 )
 </script>
@@ -32,12 +32,14 @@ const bars = computed(() =>
     <!-- the track colour shows through wherever there was no job -->
     <div class="relative h-2 w-full">
       <div class="absolute inset-0 rounded-full bg-[#ececec]" />
-      <!-- the active bar grows 2px above + below the rest, with its name above it in the same colour -->
-      <div
+      <!-- each bar links to its workplace (on screen only - see printLinks.js). the active bar grows 2px above + below the rest, with its name above it in the same colour -->
+      <a
         v-for="(b, i) in bars"
         :key="b.name"
+        :href="b.url"
+        data-screen-link
         :aria-label="b.name"
-        class="absolute transition-all duration-75"
+        class="absolute no-underline transition-all duration-75"
         :class="[
           b.name === active ? '-inset-y-0.5 z-10 rounded-xs' : 'inset-y-0',
           { 'rounded-l-full': !i, 'rounded-r-full': b.to === end }
@@ -52,7 +54,7 @@ const bars = computed(() =>
           :style="{ color: b.color }"
           >{{ b.name }}</span
         >
-      </div>
+      </a>
     </div>
     <!-- first + last year tucked under each end, with any marks from config centred on their date -->
     <div class="row-spread relative w-full text-xs">

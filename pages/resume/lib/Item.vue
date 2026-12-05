@@ -11,16 +11,17 @@ const cut = computed(() => props.item.text.lastIndexOf(' ') + 1)
 <template>
   <!-- one bullet's content: a small, lighter `pre` (if it has one), text, a blue link arrow hugging it (if it has a link), then a small year.
        links turn link-blue, underlined + bold on hover (a hairline stroke, so the text doesn't shift or re-wrap).
-       the year is the first thing to go: it sits in a zero-height box beside the text, so when there's no room and it wraps
-       to a line of its own, that line has no height + the year is clipped away. only after that does the text itself wrap -->
-  <div class="flex flex-wrap overflow-hidden">
-    <span class="min-w-0">
+       the years are the least important part:
+       - screen: they all go at once on screens narrower than 790px - the widest at which a year still forces a bullet to wrap
+       - print (no breakpoints there): a year that doesn't fit beside its text is dropped, rather than taking a line of its own.
+         it sits in a zero-height box, so when it wraps onto its own line that line has no height + the year is clipped away -->
+  <div class="print:flex print:flex-wrap print:overflow-hidden">
+    <span class="print:min-w-0">
       <span v-if="item.pre" class="mr-1 text-xs text-lighter">{{ item.pre.trim() }}</span>
       <component :is="item.link ? 'a' : 'span'" :href="item.link || null" class="group text-black no-underline">
         <span :class="{ 'transition-colors duration-100 group-hover:text-blue group-hover:underline group-hover:decoration-blue group-hover:[-webkit-text-stroke:0.4px]': item.link }">{{ item.text.slice(0, cut) }}<span class="whitespace-nowrap">{{ item.text.slice(cut) }}<Arrow v-if="item.link" class="mb-2 -ml-[3px] size-2.5 text-blue" /></span></span>
       </component>
     </span>
-    <!-- nudged down onto the text's baseline: its smaller line box sits higher than the text's -->
-    <span v-if="item.year" class="ml-1 h-0 translate-y-[2px]"><Year class="text-xs">{{ item.year }}</Year></span>
+    <span v-if="item.year" class="ml-1 max-[789px]:hidden print:h-0 print:translate-y-px"><Year class="text-xs">{{ item.year }}</Year></span>
   </div>
 </template>
