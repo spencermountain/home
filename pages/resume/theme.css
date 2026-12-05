@@ -6,7 +6,9 @@
   --color-foreground: #faf9f9;
   --color-white: #fff;
   --color-blue: #1c75a0;
-  --color-navy: #1c4e88; /* hover colour for blue titles */
+  --color-navy: #1c4e88; /* hover colour for the plain blue links (site, email) */
+  --color-azure: #0560a3; /* hover colour for the bold blue links (nlp-compromise, project names) + workplace names. not in the site theme, so use as text-(--color-azure) */
+  --color-sky: #64adca; /* lighter blue: picture description hover + project card hover border. use as text-(--color-sky) */
   --color-yellow: #f3e470; /* github stars */
 
   /* text + icon buttons, and a ramp of the same blue-grey either side of it */

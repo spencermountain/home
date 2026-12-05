@@ -9,13 +9,15 @@ import Gallery from './lib/Gallery.vue'
 import Work from './lib/Work.vue'
 import Repo from './lib/Repo.vue'
 import Timeline from './lib/Timeline.vue'
-import { basics, bullets, work as jobs, projects, ai, gallery } from './data.js'
+import { usePrintLinks } from './lib/printLinks.js'
+import { basics, bullets, work as jobs, projects, ai, gallery, tech } from './data.js'
 
 defineProps({ clip: Boolean })
 // 'spencermountain.dev', the link text for the site
 const host = new URL(basics.url).host
 // the job being hovered in the work list or the timeline - each highlights it in the other
 const active = ref(null)
+usePrintLinks()
 </script>
 
 <template>
@@ -33,9 +35,10 @@ const active = ref(null)
           <!-- right-aligned beside the name; left-aligned once it has dropped under it (head narrower than ~380px: name + gap + this) -->
           <div class="flex shrink-0 flex-col items-end @max-[380px]:items-start">
             <p class="text-sm">{{ basics.location.city }}, {{ basics.location.country }}</p>
-            <a :href="basics.url" class="text-sm">{{ host }}</a>
+            <!-- plain blue links: text + underline turn navy on hover -->
+            <a :href="basics.url" class="text-sm transition-colors duration-100 hover:text-navy hover:decoration-navy">{{ host }}</a>
             <!-- a hairline stroke makes it a touch bolder than the site link -->
-            <a :href="`mailto:${basics.email}`" class="text-sm [-webkit-text-stroke:0.3px]">{{ basics.email }}</a>
+            <a :href="`mailto:${basics.email}`" class="text-sm transition-colors duration-100 [-webkit-text-stroke:0.3px] hover:text-navy hover:decoration-navy">{{ basics.email }}</a>
             <div class="flex gap-2">
               <!-- <a href="https://github.com/spencermountain" class="text-sm">github.com</a> -->
               <!-- <a href="https://tangled.org/spencermountain.dev" class="text-sm">tangled.org</a> -->
@@ -45,21 +48,22 @@ const active = ref(null)
           </div>
           <!-- description, under the name row -->
           <p class="w-full">
-            {{ basics.intro.pre }}<a :href="basics.intro.url" class="font-bold whitespace-nowrap no-underline transition-colors duration-100 hover:text-navy hover:underline hover:decoration-navy">{{ basics.intro.link }}</a
+            {{ basics.intro.pre }}<a :href="basics.intro.url" class="font-bold whitespace-nowrap no-underline transition-colors duration-100 hover:text-(--color-azure) hover:underline hover:decoration-(--color-azure)">{{ basics.intro.link }}</a
             >{{ basics.intro.post }}
           </p>
         </template>
-        <Bullets :items="bullets" />
+        <Bullets :items="bullets" class="mt-1" />
       </Top>
 
       <Split class="mt-6">
         <template #left><Work :jobs="jobs" :active="active" @hover="active = $event" /></template>
         <template #right>
-          <div class="col-left w-full gap-3">
+          <!-- stacked (phones): as wide as a workplace + centred like them, so the two blocks line up -->
+          <div class="col-left mx-auto w-[280px] max-w-full gap-3 sm:mx-0 sm:w-full">
             <!-- the negative margin eats most of the gap under the label -->
-            <h2 class="-mb-2 text-sm text-lighter">Projects:</h2>
+            <h2 class="-mt-1.5 -mb-2 text-sm text-lighter">Projects:</h2>
             <Repo v-for="p in projects" :key="p.name" :repo="p" />
-            <h2 class="mt-3 -mb-2 text-sm text-lighter">AI:</h2>
+            <h2 class="mt-0.5 -mb-2 text-sm text-lighter">AI:</h2>
             <Links :items="ai" />
           </div>
         </template>
@@ -67,8 +71,8 @@ const active = ref(null)
 
       <Gallery :items="gallery" class="mt-6" />
 
-      <!-- pinned to the bottom of the card, dipping a little into its bottom padding -->
-      <Timeline :jobs="jobs" :active="active" class="mt-auto -mb-2 pt-6" @hover="active = $event" />
+      <!-- pinned to the bottom of the card, dipping into its bottom padding (the tech list hangs down into it) -->
+      <Timeline :jobs="jobs" :tech="tech" :active="active" class="mt-auto -mb-[15px] pt-6" @hover="active = $event" />
     </Card>
   </div>
 </template>

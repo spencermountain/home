@@ -1,5 +1,5 @@
 <script setup>
-// colors: [{ hex, name }], drawn left to right. widths: a percentage for each, same order.
+// colors: hex strings, drawn left to right. widths: a percentage for each, same order.
 // widths are shares of the bar, so it always fills 100% even if they don't add up to 100
 defineProps({ colors: Array, widths: Array })
 </script>
@@ -7,6 +7,6 @@ defineProps({ colors: Array, widths: Array })
 <template>
   <!-- a bar of colour segments. the caller sets the corner rounding -->
   <div class="flex h-1.5 w-full overflow-hidden" aria-hidden="true">
-    <div v-for="(c, i) in colors" :key="c.hex" :title="c.name" :style="{ flex: `${widths[i] ?? 1} 1 0%`, background: c.hex }" />
+    <div v-for="(c, i) in colors" :key="i" :style="{ flex: `${widths[i] ?? 1} 1 0%`, background: c }" />
   </div>
 </template>

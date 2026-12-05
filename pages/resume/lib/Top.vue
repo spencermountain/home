@@ -15,14 +15,14 @@ import { colors, sizes, ratio } from '../data.js'
   <div class="@container w-full">
     <header class="flex w-full flex-wrap items-start gap-x-6 gap-y-4">
       <!-- photo + colour strip, one width -->
-      <div class="col-left w-[160px] shrink-0">
+      <div class="col-left w-[155px] shrink-0">
         <!-- the colour bar sits just under the photo, as its own rounded piece -->
         <div class="col w-full gap-0.5">
           <img
             :src="headshot"
             alt="Spencer Kelly"
-            width="160"
-            height="160"
+            width="155"
+            height="155"
             class="aspect-square w-full rounded-lg object-cover"
           />
           <Strip class="rounded-full" :colors="colors" :widths="widths(colors.length, sizes, ratio)" />

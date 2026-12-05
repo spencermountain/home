@@ -195,69 +195,94 @@ export const ai = [
   { text: 'Cited in Tensorflow.js paper', year: 2019, link: 'https://arxiv.org/abs/1901.05350' },
   { text: 'EMNLP speaker', year: 2020, link: 'https://vimeo.com/496095722' },
   {
-    text: 'Glitch-token affecting Cohere and OpenAI',
+    text: 'Glitch-token affecting GPT-2 and Cohere',
     year: 2024,
     link: 'https://cohere.com/research/papers/fishing-for-magikarp-automatically-detecting-under-trained-tokens-in-large-language-models-2024-05-08'
   },
-  { text: 'Fine-tuning and toy-models', year: 2026, link: 'https://huggingface.co/spencermountain' },
 
   {
     text: 'Microsoft frontier-engineering profile',
     year: 2017,
     link: 'https://devblogs.microsoft.com/frontier-engineering/geocoding-social-conversations-nlp-javascript/',
     json: { name: 'Geocoding social conversations with NLP and JavaScript', publisher: 'Microsoft' }
-  }
+  },
+  { text: 'Fine-tuner and toy-modeller', year: 2025, link: 'https://huggingface.co/spencermountain' }
 ]
 
 // -- pictures --
-// the pictures above the timeline, three to a row. the web shows them all; the pdf only the first row.
-// `image` is a file in assets/images, `year` shows small after the description, `link` is where a click on it goes (optional)
+// the pictures above the timeline, three to a row. the web shows them all; the pdf only the first six.
+// `image` is a file in assets/images, `alt` describes the picture for screen-readers + search engines (falls back to `text`), `year` shows small after the description, `link` is where a click on it goes (optional)
 export const gallery = [
-  { image: 'govinvest.webp', text: 'Pension forecasting', year: 2016, link: 'https://govinvest.com/' },
-  { image: 'i18n.webp', text: 'Multilingual tagger', year: 2022, link: 'https://work.spencermountain.dev/compromise/' },
+  {
+    image: 'govinvest.webp',
+    alt: 'Bar chart of projected pension assets and liabilities by year, with a trend line',
+    text: 'Pension forecasting',
+    year: 2016,
+    link: 'https://govinvest.com/'
+  },
+  {
+    image: 'i18n.webp',
+    alt: 'The sentence "the black cat sleeps" in English, French, German and Spanish, with a line joining the word for black in each',
+    text: 'Multilingual tagger',
+    year: 2022,
+    link: 'https://work.spencermountain.dev/compromise/'
+  },
   {
     image: 'map-selection.webp',
+    alt: 'Street map of Toronto with a four-sided selection, and the roads inside it highlighted in blue',
     text: 'Road-network UI',
     year: 2025,
     link: 'https://www.toronto.ca/services-payments/streets-parking-transportation/road-safety/big-data-innovation-team/'
   },
   {
     image: 'patent.webp',
+    alt: 'Patent drawing of three linked circular diagrams: a social graph, a function graph and an entity graph',
     text: 'Weird software patent',
     year: 2013,
     link: 'https://patents.google.com/patent/US20150089409A1/en'
   },
   {
     image: 'magicarp.webp',
+    alt: 'Code diff of a list of flag emoji and language codes, with one line changed',
     text: 'Glitch-token fix',
     year: 2024,
     link: 'https://cohere.com/research/papers/fishing-for-magikarp-automatically-detecting-under-trained-tokens-in-large-language-models-2024-05-08'
   },
   {
     image: 'graphic-matt.webp',
-    text: 'Graphic-Matt post',
+    alt: 'Flow diagram from housing units to Toronto wards, such as Spadina-Fort York and Toronto Centre',
+    text: 'City Hall Watcher',
     year: 2025,
     link: 'https://toronto.cityhallwatcher.com/p/chw196'
   }
 ]
 
+// technologies i like to use, listed small under the timeline. also exported as JSON Resume `skills` + schema.org `knowsAbout`
+export const tech = ['nodejs', 'duckdb', 'rust', 'svelte', 'wasm', 'typescript', 'ffmpeg', 'vue3', 'd3', 'react']
+
 // -- colours --
-// the colour bar under the photo. colours draw left-to-right in this order
-export const colors = [
-  { hex: '#F79255', name: 'orange' },
-  { hex: '#FCD1A2', name: 'peach' },
-  { hex: '#1C75A0', name: 'blue' },
-  { hex: '#7DCFB6', name: 'mint' },
-  { hex: '#64ADCA', name: 'light-blue' }
-  // { hex: '#1C4E88', name: 'navy' }
-]
+// one hex per line. they colour the work history in order (dots + timeline bars), and draw left-to-right in the bar under the photo.
+// add, remove or reorder lines freely - blank lines are skipped
+// spares: #F79255 (orange)  #B5A9FB (lavender)  #1C4E88 (navy)
+export const colors = `
+#D6877F
+#FCD1A2
+#1C75A0
+#7DCFB6
+#64ADCA
+#EAC0C1
+`
+  .split('\n')
+  .map((s) => s.trim())
+  .filter(Boolean)
 
 // colour for the nth item in a list (work history dots, timeline bars), repeating when it runs out
-export const colorAt = (i) => colors[i % colors.length].hex
+export const colorAt = (i) => colors[i % colors.length]
 
-// each size is this fraction of the next larger one (1 / golden ratio)
-export const ratio = 0.618
+// the bar under the photo: each size is this fraction of the next larger one.
+// 0.618 is 1 / golden ratio; a little higher keeps the smallest of six colours visible
+export const ratio = 0.7
 
 // which size each colour gets, in the same order as `colors`. lowest number is the widest.
 // shuffle these to rearrange the bar. adding or removing colours is fine - only the order of the numbers matters
-export const sizes = [2, 4, 1, 0, 3]
+export const sizes = [2, 5, 1, 0, 4, 3]

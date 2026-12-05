@@ -12,22 +12,23 @@ const span = (j) => [...new Set([year(j.startDate), year(j.endDate)])].join(' â€
 </script>
 
 <template>
-  <!-- work history, newest first. set in a little from the photo's left edge (less so on phones) -->
+  <!-- work history, newest first. set in a little from the photo's left edge.
+       on phones, where the columns stack, the (equal-width) workplaces are centred instead -->
   <ol class="col-left -mt-1 -mb-2 ml-0 w-full sm:ml-5">
-    <li v-for="(j, i) in jobs" :key="j.name" class="w-full">
-      <!-- the whole workplace is the link, at one fixed width. on hover: the name's underline fades in + soft shadows.
+    <li v-for="(j, i) in jobs" :key="j.name" class="flex w-full justify-center sm:justify-start">
+      <!-- the whole workplace is the link (on screen only - see printLinks.js), at one fixed width (just wider than the longest one). on hover: the name turns azure-blue + bold, with a soft shadow.
            data-on gives the same look when its timeline bar is hovered -->
-      <a :href="j.url" :data-on="j.name === active || null" @mouseenter="$emit('hover', j.name)" @mouseleave="$emit('hover', null)" class="group col-left w-[360px] max-w-full rounded-lg px-2 py-1.5 text-black no-underline transition-shadow duration-200 hover:shadow-[0_1px_5px_rgba(0,0,0,0.16)] data-on:shadow-[0_1px_5px_rgba(0,0,0,0.16)]">
+      <a :href="j.url" data-screen-link :data-on="j.name === active || null" @mouseenter="$emit('hover', j.name)" @mouseleave="$emit('hover', null)" class="group col-left w-[280px] max-w-full rounded-lg px-2 py-1.5 text-black no-underline transition-shadow duration-200 hover:shadow-[0_1px_5px_rgba(0,0,0,0.16)] data-on:shadow-[0_1px_5px_rgba(0,0,0,0.16)]">
         <!-- palette dot, name, and its years hugging it -->
         <div class="flex items-baseline gap-2" :style="{ '--dot': dot(i) }">
           <span class="size-2 shrink-0 self-center rounded-full bg-(--dot) transition-shadow duration-75 group-hover:shadow-[0_1px_2px_rgba(0,0,0,0.2)] group-data-on:shadow-[0_1px_2px_rgba(0,0,0,0.2)]" />
-          <!-- always underlined, but in a clear colour: on hover it fades to the dot's colour, so no text moves -->
-          <h3 class="underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-150 group-hover:text-darkest group-hover:decoration-(--dot) group-data-on:text-darkest group-data-on:decoration-(--dot)">{{ j.name }}</h3>
+          <!-- azure-blue + bold on hover (a hairline stroke, so no text moves) -->
+          <h3 class="transition-colors duration-75 group-hover:text-(--color-azure) group-hover:[-webkit-text-stroke:0.4px] group-data-on:text-(--color-azure) group-data-on:[-webkit-text-stroke:0.4px]">{{ j.name }}</h3>
           <Year class="shrink-0 text-sm">{{ span(j) }}</Year>
         </div>
         <!-- details line up under the name -->
         <p class="pl-4 text-sm text-lighter">{{ j.description }}</p>
-        <p class="pl-4 text-[13px]">{{ j.summary }}</p>
+        <p class="pl-4 text-[12.5px]">{{ j.summary }}</p>
       </a>
     </li>
   </ol>

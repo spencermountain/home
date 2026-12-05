@@ -34,8 +34,9 @@ useHead({
   // schema.org Person, the structured data most parsers look for
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(toJsonLd()) }]
 })
-// tertiary ghost button: no fill. on hover: a faint fill, the icon turns blue + grows a touch
-const ghost = 'row-center size-11 shrink-0 rounded-lg text-black no-underline transition-colors duration-150 hover:bg-black/5 hover:text-blue [&>svg]:transition-transform [&>svg]:duration-150 hover:[&>svg]:scale-105'
+// tertiary ghost button: no fill. on hover: a faint fill, the icon turns blue + grows a touch. each use sets its own size.
+// the two icons are drawn at different sizes, so each has a stroke-width that comes out just under 2px on screen
+const ghost = 'row-center shrink-0 rounded-lg no-underline transition-colors duration-150 hover:bg-black/5 hover:text-blue [&>svg]:transition-transform [&>svg]:duration-150 hover:[&>svg]:scale-105'
 </script>
 
 <template>
@@ -45,13 +46,13 @@ const ghost = 'row-center size-11 shrink-0 rounded-lg text-black no-underline tr
   >
     <NavBar>
       <template #left>
-        <a :href="config.home" :class="ghost" aria-label="Back to home" title="Back">
+        <a :href="config.home" :class="ghost" class="h-9 w-10 text-lighter" aria-label="Back to home" title="Back">
           <svg
-            class="size-9"
+            class="size-7"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.75"
             stroke-linecap="round"
             stroke-linejoin="round"
           >
@@ -59,26 +60,29 @@ const ghost = 'row-center size-11 shrink-0 rounded-lg text-black no-underline tr
           </svg>
         </a>
       </template>
-      <!-- middle is as wide as the card, so this sits above its right edge -->
-      <template #middle>
+      <!-- far right of the screen, mirroring the back button -->
+      <template #right>
         <a
           :href="config.pdf"
           :download="config.filename"
           :class="ghost"
-          class="ml-auto"
+          class="h-9 gap-1.5 px-3 text-sm text-lighter"
           aria-label="Download resume as pdf"
           title="Download pdf"
         >
+          <!-- sits on the icon's bottom edge: the padding lines its baseline up with the tip of the 14px arrow -->
+          <span class="self-end pb-[9px] leading-none">pdf</span>
           <svg
-            class="size-5"
+            class="size-3.5"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="2.75"
             stroke-linecap="round"
             stroke-linejoin="round"
           >
-            <path d="M12 3v12m-5-5l5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4" />
+            <!-- lucide MoveDown -->
+            <path d="M8 18l4 4 4-4M12 2v20" />
           </svg>
         </a>
       </template>

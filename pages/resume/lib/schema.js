@@ -2,7 +2,7 @@
 //  - JSON Resume v1 (https://jsonresume.org/schema) - embedded in the pdf + served as resume.json
 //  - schema.org Person as JSON-LD - in the page <head> + embedded in the pdf
 // relative imports only: scripts/generate.js runs this in node too
-import { basics, keywords, work, bullets, projects } from '../data.js'
+import { basics, keywords, work, bullets, projects, tech } from '../data.js'
 
 // which date field each JSON Resume section uses
 const dateField = { awards: 'date', publications: 'releaseDate', education: 'endDate' }
@@ -15,6 +15,7 @@ export const toJsonResume = () => {
     if (h.link) item.url = h.link
     ;(out[h.section] ||= []).push(item)
   }
+  out.skills = [{ name: 'Technologies', keywords: tech }]
   out.projects = projects.map((p) => ({
     name: p.name,
     url: p.url,
@@ -39,7 +40,7 @@ export const toJsonLd = () => {
     url: basics.url,
     address: { '@type': 'PostalAddress', addressLocality: basics.location.city, addressRegion: basics.location.region, addressCountry: basics.location.countryCode },
     sameAs: basics.profiles.map((p) => p.url),
-    knowsAbout: keywords,
+    knowsAbout: [...new Set([...keywords, ...tech])],
     // schema.org 'Role' pattern - lets an employer carry start/end dates
     worksFor: work.map((w) => ({
       '@type': 'EmployeeRole',

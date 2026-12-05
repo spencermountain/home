@@ -4,8 +4,9 @@ import Year from './Year.vue'
 import { colorAt } from '../data.js'
 import config from '../config.js'
 
+// tech: names listed between the two years
 // active: name of the job to highlight (hovered here or in the work list)
-const props = defineProps({ jobs: Array, active: String })
+const props = defineProps({ jobs: Array, active: String, tech: Array })
 // hover: the name of the job under the mouse, or null. lets the work list light up the same job
 defineEmits(['hover'])
 
@@ -13,6 +14,9 @@ defineEmits(['hover'])
 const num = (iso) => +iso.slice(0, 4) + (iso.slice(5, 7) - 1) / 12
 const start = computed(() => Math.min(...props.jobs.map((j) => num(j.startDate))))
 const end = computed(() => Math.max(...props.jobs.map((j) => num(j.endDate))))
+// right padding of the tech list: 20px on a full-width (800px) card, shrinking steadily to nothing by the time the list needs the whole line (~430px)
+const techPad = 'max(0px, (100%) * 0.062)'
+const heart = '\u2665\uFE0E' // text-style heart before the tech list: things i like using
 const pct = (n) => (100 * n) / (end.value - start.value)
 // one bar per job, in its list colour. where two jobs overlap, the one that started later sits on top
 const bars = computed(() =>
@@ -34,19 +38,40 @@ const bars = computed(() =>
         :key="b.name"
         :aria-label="b.name"
         class="absolute transition-all duration-75"
-        :class="[b.name === active ? '-inset-y-0.5 z-10 rounded-xs' : 'inset-y-0', { 'rounded-l-full': !i, 'rounded-r-full': b.to === end }]"
+        :class="[
+          b.name === active ? '-inset-y-0.5 z-10 rounded-xs' : 'inset-y-0',
+          { 'rounded-l-full': !i, 'rounded-r-full': b.to === end }
+        ]"
         :style="{ left: pct(b.from - start) + '%', width: pct(b.to - b.from) + '%', background: b.color }"
         @mouseenter="$emit('hover', b.name)"
         @mouseleave="$emit('hover', null)"
       >
-        <span v-if="b.name === active" class="absolute bottom-full left-0 mb-0.5 text-xs leading-none whitespace-nowrap" :style="{ color: b.color }">{{ b.name }}</span>
+        <span
+          v-if="b.name === active"
+          class="absolute bottom-full left-0 mb-0.5 text-xs leading-none whitespace-nowrap"
+          :style="{ color: b.color }"
+          >{{ b.name }}</span
+        >
       </div>
     </div>
-    <!-- first + last year under each end, with any marks from config centred on their date -->
+    <!-- first + last year tucked under each end, with any marks from config centred on their date -->
     <div class="row-spread relative w-full text-xs">
       <Year>{{ Math.floor(start) }}</Year>
-      <Year v-for="m in config.marks" :key="m.label" class="absolute -translate-x-1/2 whitespace-nowrap" :style="{ left: pct(num(m.date) - start) + '%' }">{{ m.label }}</Year>
+      <Year
+        v-for="m in config.marks"
+        :key="m.label"
+        class="absolute -translate-x-1/2 whitespace-nowrap"
+        :style="{ left: pct(num(m.date) - start) + '%' }"
+        >{{ m.label }}</Year
+      >
       <Year>{{ Math.floor(end) }}</Year>
     </div>
+    <!-- a small pale list of technologies after a tilted heart, on its own line under the years, so it has the full width before it wraps.
+         phones (stacked layout, no page to fit): more room above it + between its lines. text-balance folds it into even rows when it wraps.
+         right-aligned, and padded in from the last year by `techPad` -->
+    <p v-if="tech" class="mt-2 w-full text-right text-xs leading-5 text-balance text-lightest sm:-mt-1.5 sm:leading-4" :style="{ paddingRight: techPad }">
+      <span class="mr-1.5 inline-block -rotate-[12deg] text-[13px]">{{ heart }}</span
+      >{{ tech.join(' • ') }}
+    </p>
   </figure>
 </template>

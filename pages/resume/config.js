@@ -20,7 +20,7 @@ export default {
   pad: { y: '1.25rem', x: '1.5rem' },
 
   // -- two-column section: left column is `ratio` times wider than the right.
-  // 1.618 is the golden ratio; 1.33 is the least that still fits a 360px workplace on the left in print --
+  // 1.618 is the golden ratio; 1.33 once was the least that fit a 360px workplace on the left in print (they are 280px now, so there is slack) --
   // minHeight reserves empty space under the columns. 0 lets the picture row sit right below them
   split: { ratio: 1.33, minHeight: '0px' }
 
