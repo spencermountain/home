@@ -9,6 +9,8 @@ import Gallery from './lib/Gallery.vue'
 import Work from './lib/Work.vue'
 import Repo from './lib/Repo.vue'
 import Timeline from './lib/Timeline.vue'
+import CnTower from './lib/CnTower.vue'
+
 import { usePrintLinks } from './lib/printLinks.js'
 import { basics, bullets, work as jobs, projects, ai, gallery, tech, uses } from './data.js'
 
@@ -28,27 +30,43 @@ usePrintLinks()
         <!-- two columns: name + subtitle on the left, location, site + email on the right. the location drops under the name when squeezed -->
         <template #head>
           <div class="flex w-full flex-wrap items-start justify-between gap-x-4 gap-y-2">
-          <div class="col-left">
-            <h1 class="mt-[5px] text-3xl font-bold text-[#347c9e]">{{ basics.name }}</h1>
-            <p class="font-light">{{ basics.label }}</p>
-          </div>
-          <!-- right-aligned beside the name; left-aligned once it has dropped under it (head narrower than ~380px: name + gap + this) -->
-          <div class="flex shrink-0 flex-col items-end @max-[380px]:items-start">
-            <p class="text-sm">{{ basics.location.city }}, {{ basics.location.country }}</p>
-            <!-- plain blue links: text + underline turn navy on hover -->
-            <a :href="basics.url" class="text-sm transition-colors duration-100 hover:text-navy hover:decoration-navy">{{ host }}</a>
-            <!-- a hairline stroke makes it a touch bolder than the site link -->
-            <a :href="`mailto:${basics.email}`" class="text-sm transition-colors duration-100 [-webkit-text-stroke:0.3px] hover:text-navy hover:decoration-navy">{{ basics.email }}</a>
-            <div class="flex gap-2">
-              <!-- <a href="https://github.com/spencermountain" class="text-sm">github.com</a> -->
-              <!-- <a href="https://tangled.org/spencermountain.dev" class="text-sm">tangled.org</a> -->
-              <!-- <a href="https://linkedin.com/in/spencermountain" class="text-sm">linkedIn</a> -->
+            <div class="col-left">
+              <h1 class="mt-[5px] text-3xl font-bold text-[#347c9e]">{{ basics.name }}</h1>
+              <p class="font-light">{{ basics.label }}</p>
             </div>
-          </div>
+            <!-- right-aligned beside the name; left-aligned once it has dropped under it (head narrower than ~380px: name + gap + this) -->
+            <div class="flex shrink-0 flex-col items-end @max-[380px]:items-start">
+              <!-- the tower's base sits on the text's baseline. the negative top margin lets it rise into the card's top padding instead of pushing this line down -->
+              <p class="flex items-end text-sm">
+                {{ basics.location.city }}, {{ basics.location.country }}
+                <CnTower :size="28" class="-mt-4 mb-1 ml-2 rotate-355" />
+              </p>
+              <!-- plain blue links: text + underline turn navy on hover -->
+              <a
+                :href="basics.url"
+                class="text-sm transition-colors duration-100 hover:text-navy hover:decoration-navy"
+                >{{ host }}</a
+              >
+              <!-- a hairline stroke makes it a touch bolder than the site link -->
+              <a
+                :href="`mailto:${basics.email}`"
+                class="text-sm transition-colors duration-100 [-webkit-text-stroke:0.3px] hover:text-navy hover:decoration-navy"
+                >{{ basics.email }}</a
+              >
+              <div class="flex gap-2">
+                <!-- <a href="https://github.com/spencermountain" class="text-sm">github.com</a> -->
+                <!-- <a href="https://tangled.org/spencermountain.dev" class="text-sm">tangled.org</a> -->
+                <!-- <a href="https://linkedin.com/in/spencermountain" class="text-sm">linkedIn</a> -->
+              </div>
+            </div>
           </div>
           <!-- description, under the name row -->
           <p class="w-full">
-            {{ basics.intro.pre }}<a :href="basics.intro.url" class="font-bold whitespace-nowrap no-underline transition-colors duration-100 hover:text-(--color-azure) hover:underline hover:decoration-(--color-azure)">{{ basics.intro.link }}</a
+            {{ basics.intro.pre
+            }}<a
+              :href="basics.intro.url"
+              class="font-bold whitespace-nowrap no-underline transition-colors duration-100 hover:text-(--color-azure) hover:underline hover:decoration-(--color-azure)"
+              >{{ basics.intro.link }}</a
             >{{ basics.intro.post }}
           </p>
         </template>
@@ -63,7 +81,12 @@ usePrintLinks()
             <!-- the negative margin eats most of the gap under the label -->
             <h2 class="-mt-1.5 -mb-1 text-sm text-lighter">Projects:</h2>
             <!-- hovering a workplace lights up the projects used there + dims the rest -->
-            <Repo v-for="p in projects" :key="p.name" :repo="p" :lit="active ? (uses[active] || []).includes(p.name) : null" />
+            <Repo
+              v-for="p in projects"
+              :key="p.name"
+              :repo="p"
+              :lit="active ? (uses[active] || []).includes(p.name) : null"
+            />
             <h2 class="mt-1.5 -mb-1 text-sm text-lighter">AI:</h2>
             <Links :items="ai" />
           </div>

@@ -1,5 +1,5 @@
 <script setup>
-// lit: true = highlighted (a faint blue border), false = dimmed, null = neither. set while a workplace is hovered
+// lit: true = highlighted (the hover outline, but paler), false = dimmed a little, null = neither. set while a workplace is hovered
 const props = defineProps({ repo: Object, lit: { type: Boolean, default: null } })
 // how long the project has been going, from the current year
 const age = new Date().getFullYear() - props.repo.since
@@ -10,7 +10,7 @@ const short = (n) => (n >= 1e4 ? Math.round(n / 1e3) + 'k' : n >= 1e3 ? (n / 1e3
 
 <template>
   <!-- github project. the whole card is the link: title darkens, shadow deepens + a light-blue outline fades in on hover (an outline, so nothing shifts). print: a border instead of the shadow -->
-  <a :href="repo.url" :class="{ 'outline-(--color-sky)': lit, 'opacity-50': lit === false }" class="group col-left w-full max-w-[250px] gap-1 rounded-lg bg-white p-3 text-black no-underline shadow-sm outline-1 outline-transparent transition-[box-shadow,outline-color,opacity] duration-150 hover:shadow-md hover:outline-(--color-sky) print:border print:border-lightest print:shadow-none">
+  <a :href="repo.url" :class="[lit ? 'outline-(--color-sky)/60' : 'outline-transparent', { 'opacity-70': lit === false }]" class="group col-left w-full max-w-[250px] gap-1 rounded-lg bg-white p-3 text-black no-underline shadow-sm outline-1 transition-[box-shadow,outline-color,opacity] duration-150 hover:shadow-md hover:outline-(--color-sky) print:border print:border-lightest print:shadow-none">
     <!-- top row: name, stars, then its age in years pushed right -->
     <div class="flex w-full items-center gap-2">
       <h3 class="min-w-0 font-bold text-blue transition-colors duration-100 group-hover:text-(--color-azure)">{{ repo.name }}</h3>
