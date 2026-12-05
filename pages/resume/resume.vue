@@ -9,6 +9,7 @@ import Gallery from './lib/Gallery.vue'
 import Work from './lib/Work.vue'
 import Repo from './lib/Repo.vue'
 import Timeline from './lib/Timeline.vue'
+import Wires from './lib/Wires.vue'
 import CnTower from './lib/CnTower.vue'
 
 import { usePrintLinks } from './lib/printLinks.js'
@@ -32,7 +33,7 @@ usePrintLinks()
           <div class="flex w-full flex-wrap items-start justify-between gap-x-4 gap-y-2">
             <div class="col-left">
               <h1 class="mt-[5px] text-3xl font-bold text-[#347c9e]">{{ basics.name }}</h1>
-              <p class="font-light">{{ basics.label }}</p>
+              <p class="-mt-1 font-light">{{ basics.label }}</p>
             </div>
             <!-- right-aligned beside the name; left-aligned once it has dropped under it (head narrower than ~380px: name + gap + this) -->
             <div class="flex shrink-0 flex-col items-end @max-[380px]:items-start">
@@ -73,28 +74,32 @@ usePrintLinks()
         <Bullets :items="bullets" class="mt-1" />
       </Top>
 
-      <Split class="mt-6">
+      <!-- the wires sit behind the columns: cards (and the hovered workplace) have a background, so a line only shows in the space between -->
+      <div class="relative mt-6 w-full">
+      <Wires :from="active" :to="uses[active]" />
+      <Split class="relative z-10">
         <template #left><Work :jobs="jobs" :active="active" @hover="active = $event" /></template>
         <template #right>
           <!-- stacked (phones): as wide as a workplace + centred like them, so the two blocks line up -->
           <div class="col-left mx-auto w-[280px] max-w-full gap-2 sm:mx-0 sm:w-full">
             <!-- the negative margin eats most of the gap under the label -->
-            <h2 class="-mt-1.5 -mb-1 text-sm text-lighter">Projects:</h2>
-            <!-- hovering a workplace lights up the projects used there + dims the rest -->
+            <h2 class="-mt-1.5 -mb-1 -ml-2 text-sm text-lighter">Projects:</h2>
+            <!-- hovering a workplace lights up the projects used there (and draws a line to each) + dims the rest -->
             <Repo
               v-for="p in projects"
               :key="p.name"
               :repo="p"
               :lit="active ? (uses[active] || []).includes(p.name) : null"
             />
-            <h2 class="mt-1.5 -mb-1 text-sm text-lighter">AI:</h2>
+            <h2 class="mt-1.5 -mb-1 -ml-2 text-sm text-lighter">AI:</h2>
             <Links :items="ai" />
           </div>
         </template>
       </Split>
+      </div>
 
       <!-- auto margins: any spare height is shared equally above + below the pictures, which also pins the timeline to the bottom -->
-      <Gallery :items="gallery" class="my-auto pt-6" />
+      <Gallery :items="gallery" class="my-auto pt-6" @hover="active = $event" />
 
       <!-- at the bottom of the card, dipping into its bottom padding (the tech list hangs down into it) -->
       <Timeline :jobs="jobs" :tech="tech" :active="active" class="-mb-[10px] pt-6" @hover="active = $event" />

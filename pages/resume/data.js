@@ -211,10 +211,12 @@ export const ai = [
 
 // -- pictures --
 // the pictures above the timeline, three to a row. the web shows them all; the pdf only the first six.
-// `image` is a file in assets/images, `alt` describes the picture for screen-readers + search engines (falls back to `text`), `year` shows small after the description, `link` is where a click on it goes (optional)
+// `image` is a file in assets/images, `alt` describes the picture for screen-readers + search engines (falls back to `text`), `year` shows small after the description, `link` is where a click on it goes (optional).
+// `job` (optional) is the name of the workplace it was made at: hovering the picture highlights that workplace, as hovering the workplace itself does
 export const gallery = [
   {
     image: 'govinvest.webp',
+    job: 'Govinvest',
     alt: 'Bar chart of projected pension assets and liabilities by year, with a trend line',
     text: 'Pension forecasting',
     year: 2016,
@@ -222,6 +224,7 @@ export const gallery = [
   },
   {
     image: 'i18n.webp',
+    job: 'Fluent',
     alt: 'The sentence "the black cat sleeps" in English, French, German and Spanish, with a line joining the word for black in each',
     text: 'Multilingual tagger',
     year: 2022,
@@ -229,6 +232,7 @@ export const gallery = [
   },
   {
     image: 'map-selection.webp',
+    job: 'City of Toronto',
     alt: 'Street map of Toronto with a four-sided selection, and the roads inside it highlighted in blue',
     text: 'Road-network UI',
     year: 2025,
@@ -236,6 +240,7 @@ export const gallery = [
   },
   {
     image: 'patent.webp',
+    job: 'State.com',
     alt: 'Patent drawing of three linked circular diagrams: a social graph, a function graph and an entity graph',
     text: 'Weird software patent',
     year: 2013,
@@ -275,12 +280,12 @@ export const tech = ['nodejs', 'duckdb', 'rust', 'svelte', 'wasm', 'typescript',
 // add, remove or reorder lines freely - blank lines are skipped
 // spares: #F79255 (orange)  #B5A9FB (lavender)  #1C4E88 (navy)
 export const colors = `
-#D6877F
-#FCD1A2
-#1C75A0
-#7DCFB6
-#64ADCA
-#EAC0C1
+#d38a88
+#ffd09d
+#287697
+#7dcfb6
+#61abcf
+#eac0be
 `
   .split('\n')
   .map((s) => s.trim())

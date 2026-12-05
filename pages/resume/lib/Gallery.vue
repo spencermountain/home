@@ -1,6 +1,8 @@
 <script setup>
-// items: [{ image, alt, text, year, link }] - alt, year + link are optional - image is a filename in assets/images
+// items: [{ image, alt, text, year, link, job }] - alt, year, link + job are optional - image is a filename in assets/images
 defineProps({ items: Array })
+// hover: the workplace (`job`) of the picture under the mouse, or null. lets the page highlight that workplace
+defineEmits(['hover'])
 
 const width = '170px' // of each picture
 const printWidth = '160px' // a touch smaller in the pdf, so two rows fit on the page
@@ -27,6 +29,8 @@ const src = (name) => files[Object.keys(files).find((k) => k.endsWith(`/${name}`
           :is="g.link ? 'a' : 'div'"
           :href="g.link || null"
           data-screen-link
+          @mouseenter="g.job && $emit('hover', g.job)"
+          @mouseleave="g.job && $emit('hover', null)"
           class="group flex w-(--pic) max-w-full flex-col gap-1 text-black no-underline print:w-(--pic-print)"
         >
           <div

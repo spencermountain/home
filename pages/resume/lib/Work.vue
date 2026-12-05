@@ -18,7 +18,7 @@ const span = (j) => [...new Set([year(j.startDate), year(j.endDate)])].join(' â€
     <li v-for="(j, i) in jobs" :key="j.name" class="flex w-full justify-center sm:justify-start">
       <!-- the whole workplace is the link (on screen only - see printLinks.js), at one fixed width (just wider than the longest one). on hover: the name turns azure-blue + bold, with a soft shadow.
            data-on gives the same look when its timeline bar is hovered -->
-      <a :href="j.url" data-screen-link :data-on="j.name === active || null" @mouseenter="$emit('hover', j.name)" @mouseleave="$emit('hover', null)" class="group col-left w-[280px] max-w-full rounded-lg px-2 py-1.5 text-black no-underline transition-shadow duration-200 hover:shadow-[0_1px_5px_rgba(0,0,0,0.16)] data-on:shadow-[0_1px_5px_rgba(0,0,0,0.16)]">
+      <a :href="j.url" data-screen-link :data-job="j.name" :data-on="j.name === active || null" @mouseenter="$emit('hover', j.name)" @mouseleave="$emit('hover', null)" class="group col-left w-[280px] max-w-full rounded-lg px-2 py-1.5 text-black no-underline transition-shadow duration-200 hover:shadow-[0_1px_5px_rgba(0,0,0,0.16)] data-on:shadow-[0_1px_5px_rgba(0,0,0,0.16)]">
         <!-- palette dot, name, and its years hugging it -->
         <div class="flex items-baseline gap-2" :style="{ '--dot': dot(i) }">
           <span class="size-2 shrink-0 self-center rounded-full bg-(--dot) transition-shadow duration-75 group-hover:shadow-[0_1px_2px_rgba(0,0,0,0.2)] group-data-on:shadow-[0_1px_2px_rgba(0,0,0,0.2)]" />
