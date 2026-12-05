@@ -40,10 +40,18 @@
       "summary": "Traffic volume and collision pattern analysis"
     },
     {
+      "name": "Fluent",
+      "url": "https://www.fluent.co/",
+      "startDate": "2021-04",
+      "endDate": "2023-10",
+      "description": "Language-learning startup",
+      "summary": "Inline webpage modification"
+    },
+    {
       "name": "MBI Health",
       "url": "https://mbihealthcaretechnologies.com/",
       "startDate": "2019-07",
-      "endDate": "2024-03",
+      "endDate": "2021-03",
       "description": "Clinical record analysis",
       "summary": "Medical transcript and diagnosis parser"
     },
@@ -72,37 +80,12 @@
       "summary": "Wikipedia + Wordnet integration"
     }
   ],
-  "awards": [
-    {
-      "title": "Webby Award nomination (State.com)",
-      "awarder": "The Webby Awards",
-      "date": "2015",
-      "url": "https://winners.webbyawards.com/2015/websites-and-mobile-sites/general-websites-and-mobile-sites/community/159240/state"
-    },
-    {
-      "title": "EMNLP speaker",
-      "awarder": "EMNLP",
-      "date": "2020",
-      "url": "https://vimeo.com/496095722"
-    },
-    {
-      "title": "UnlockLondon hackathon winner",
-      "awarder": "UnlockLondon",
-      "date": "2012"
-    }
-  ],
   "publications": [
     {
-      "name": "Geocoding social conversations with NLP and JavaScript",
-      "publisher": "Microsoft",
-      "releaseDate": "2017",
-      "url": "https://devblogs.microsoft.com/cse/2017/06/06/geocoding-social-conversations-nlp-javascript/"
-    },
-    {
-      "name": "Software patent US20150089409A1 - word-sense classification technique",
-      "publisher": "USPTO",
-      "releaseDate": "2013",
-      "url": "https://patents.google.com/patent/US20150089409A1/en"
+      "name": "A Gehry in every ward",
+      "publisher": "City Hall Watcher",
+      "releaseDate": "2022",
+      "url": "https://toronto.cityhallwatcher.com/p/chw196"
     }
   ],
   "education": [
@@ -111,6 +94,19 @@
       "area": "Computer Science",
       "studyType": "Graduate studies (1 year)",
       "endDate": "2013"
+    }
+  ],
+  "awards": [
+    {
+      "title": "UnlockLondon hackathon winner",
+      "awarder": "UnlockLondon",
+      "date": "2012"
+    },
+    {
+      "title": "Webby Award nomination (State.com)",
+      "awarder": "The Webby Awards",
+      "date": "2015",
+      "url": "https://winners.webbyawards.com/2015/websites-and-mobile-sites/general-websites-and-mobile-sites/community/159240/state"
     }
   ],
   "projects": [
@@ -148,6 +144,6 @@
   "meta": {
     "canonical": "https://spencermountain.dev/resume/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-03T14:14:50.528Z"
+    "lastModified": "2026-12-05T14:25:20.768Z"
   }
 }

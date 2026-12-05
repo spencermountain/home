@@ -3,7 +3,7 @@
 const props = defineProps({ items: Array })
 
 const width = '170px' // of each picture
-const printWidth = '112px' // smaller in the pdf, so two rows fit on the page
+const printWidth = '160px' // a touch smaller in the pdf, so two rows fit on the page
 const perRow = 3
 const printRows = 2 // rows that make it into the pdf
 // the items, cut into rows

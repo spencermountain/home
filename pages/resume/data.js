@@ -55,7 +55,7 @@ export const bullets = [
   },
   {
     pre: '(some) ',
-    text: 'Grad-school @ Queen’s',
+    text: 'Grad-school CS Queen’s',
     year: 2013,
     section: 'education',
     json: { institution: 'Queen’s University', area: 'Computer Science', studyType: 'Graduate studies (1 year)' }
