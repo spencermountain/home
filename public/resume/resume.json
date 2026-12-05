@@ -80,12 +80,85 @@
       "summary": "Wikipedia + Wordnet integration"
     }
   ],
+  "skills": [
+    {
+      "name": "Technologies",
+      "keywords": [
+        "nodejs",
+        "duckdb",
+        "svelte",
+        "typescript",
+        "rust",
+        "wasm",
+        "ffmpeg",
+        "vue",
+        "d3",
+        "react"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "compromise",
+      "url": "https://github.com/spencermountain/compromise",
+      "startDate": "2011",
+      "highlights": [
+        "12174 GitHub stars",
+        "140 contributors",
+        "180 npm releases"
+      ]
+    },
+    {
+      "name": "spacetime",
+      "url": "https://github.com/spencermountain/spacetime",
+      "startDate": "2017",
+      "highlights": [
+        "4103 GitHub stars",
+        "79 contributors",
+        "145 npm releases"
+      ]
+    },
+    {
+      "name": "wtf_wikipedia",
+      "url": "https://github.com/spencermountain/wtf_wikipedia",
+      "startDate": "2014",
+      "highlights": [
+        "860 GitHub stars",
+        "83 contributors",
+        "145 npm releases"
+      ]
+    },
+    {
+      "name": "Fine-tuning and toy-models",
+      "description": "Models on Hugging Face",
+      "startDate": "2025",
+      "url": "https://huggingface.co/spencermountain"
+    }
+  ],
   "publications": [
     {
       "name": "A Gehry in every ward",
       "publisher": "City Hall Watcher",
       "releaseDate": "2022",
       "url": "https://toronto.cityhallwatcher.com/p/chw196"
+    },
+    {
+      "name": "compromise cited in a TensorFlow paper",
+      "publisher": "arXiv",
+      "releaseDate": "2019",
+      "url": "https://arxiv.org/abs/1901.05350"
+    },
+    {
+      "name": "Glitch-token affecting GPT-2 and Cohere",
+      "publisher": "Cohere",
+      "releaseDate": "2024",
+      "url": "https://cohere.com/research/papers/fishing-for-magikarp-automatically-detecting-under-trained-tokens-in-large-language-models-2024-05-08"
+    },
+    {
+      "name": "Geocoding social conversations with NLP and JavaScript",
+      "publisher": "Microsoft",
+      "releaseDate": "2017",
+      "url": "https://devblogs.microsoft.com/frontier-engineering/geocoding-social-conversations-nlp-javascript/"
     }
   ],
   "education": [
@@ -107,37 +180,17 @@
       "awarder": "The Webby Awards",
       "date": "2015",
       "url": "https://winners.webbyawards.com/2015/websites-and-mobile-sites/general-websites-and-mobile-sites/community/159240/state"
-    }
-  ],
-  "skills": [
-    {
-      "name": "Technologies",
-      "keywords": ["nodejs", "duckdb", "svelte", "typescript", "wasm", "rust", "ffmpeg", "vue3", "d3", "react"]
-    }
-  ],
-  "projects": [
-    {
-      "name": "compromise",
-      "url": "https://github.com/spencermountain/compromise",
-      "startDate": "2011",
-      "highlights": ["12174 GitHub stars", "140 contributors", "180 npm releases"]
     },
     {
-      "name": "spacetime",
-      "url": "https://github.com/spencermountain/spacetime",
-      "startDate": "2017",
-      "highlights": ["4103 GitHub stars", "79 contributors", "145 npm releases"]
-    },
-    {
-      "name": "wtf_wikipedia",
-      "url": "https://github.com/spencermountain/wtf_wikipedia",
-      "startDate": "2014",
-      "highlights": ["860 GitHub stars", "83 contributors", "145 npm releases"]
+      "title": "EMNLP 2020 speaker",
+      "awarder": "EMNLP",
+      "date": "2020",
+      "url": "https://vimeo.com/496095722"
     }
   ],
   "meta": {
     "canonical": "https://spencermountain.dev/resume/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-05T19:58:19.968Z"
+    "lastModified": "2026-12-05T21:04:01.686Z"
   }
 }

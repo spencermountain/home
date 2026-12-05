@@ -74,11 +74,11 @@ const bars = computed(() =>
       >
       <Year class="transition-opacity duration-75" :class="{ 'opacity-0': solo }">{{ Math.floor(end) }}</Year>
     </div>
-    <!-- a small pale list of technologies (a grey half-way between lighter + lightest, so it survives printing) after a tilted heart, on its own line under the years, so it has the full width before it wraps.
+    <!-- a small pale list of technologies (a grey half-way between lighter + lightest, so it survives printing) after a paler, tilted heart, on its own line under the years, so it has the full width before it wraps.
          phones (stacked layout, no page to fit): more room above it + between its lines. text-balance folds it into even rows when it wraps.
          right-aligned, and padded in from the last year by `techPad` -->
     <p v-if="tech" class="mt-2 w-full text-right text-xs leading-5 text-balance text-[#8d909d] sm:-mt-1.5 sm:leading-4" :style="{ paddingRight: techPad }">
-      <span class="mr-1.5 inline-block -rotate-[12deg] text-[13px]">{{ heart }}</span
+      <span class="mr-1.5 inline-block -rotate-[12deg] text-[13px] text-lightest">{{ heart }}</span
       >{{ tech.join(' • ') }}
     </p>
   </figure>

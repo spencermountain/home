@@ -17,6 +17,7 @@
   --color-mid: #5c5f6a; /* half-way between black + lighter: the numbers on a project card. not in the site theme, so use as text-(--color-mid) */
   --color-lighter: #777a88;
   --color-lightest: #a2a5b1;
+  --color-edge: #d9dbe1; /* pdf only: the hairline around project cards + pictures, in place of their shadow. use as border-(--color-edge) */
 
   /* fonts (@font-face in fonts.css). these re-point font-mono / font-sans / font-serif on the resume only.
      swap a family by moving the comment */

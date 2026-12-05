@@ -34,7 +34,7 @@ const src = (name) => files[Object.keys(files).find((k) => k.endsWith(`/${name}`
           class="group flex w-(--pic) max-w-full flex-col gap-1 text-black no-underline print:w-(--pic-print)"
         >
           <div
-            class="w-full overflow-hidden rounded-lg bg-white shadow-sm transition-shadow duration-150 print:shadow-none"
+            class="w-full overflow-hidden rounded-lg bg-white shadow-sm transition-shadow duration-150 print:border print:border-(--color-edge) print:shadow-none"
             :class="{ 'group-hover:shadow-[3px_4px_8px_rgba(0,0,0,0.22)] group-focus-visible:shadow-[3px_4px_8px_rgba(0,0,0,0.22)]': g.link }"
           >
             <img :src="src(g.image)" :alt="g.alt || g.text" class="aspect-4/3 w-full object-cover" />

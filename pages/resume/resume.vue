@@ -59,7 +59,7 @@ usePrintLinks()
               <!-- the email: the one dark, heavy link up here - bold, in the name's blue, underlined on hover -->
               <a
                 :href="`mailto:${basics.email}`"
-                class="text-[15px] font-bold whitespace-nowrap text-[#347c9e] no-underline hover:underline hover:decoration-[#347c9e] focus-visible:underline focus-visible:decoration-[#347c9e]"
+                class="text-[0.9rem] font-bold whitespace-nowrap text-[#347c9e] no-underline hover:underline hover:decoration-[#347c9e] focus-visible:underline focus-visible:decoration-[#347c9e]"
                 >{{ basics.email }}</a
               >
               <div class="flex gap-2">
@@ -70,7 +70,7 @@ usePrintLinks()
             </div>
           </div>
           <!-- description, under the name row -->
-          <p class="w-full">
+          <p class="w-full text-[0.9rem]">
             {{ basics.intro.pre
             }}<a
               :href="basics.intro.url"
