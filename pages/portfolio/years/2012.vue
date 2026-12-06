@@ -8,7 +8,7 @@ import Hr from '../lib/Hr.vue'
 
 <template>
   <Main class="mt-12">
-    <Year id="< 2012">
+    <Year id="2012">
       <div class="row-left">
           <Img src="/2012/london.jpg" width="250px" />
         <div class="w-full md:w-1/2">

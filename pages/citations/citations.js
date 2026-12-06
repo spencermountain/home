@@ -1,4 +1,4 @@
-// papers that cite my projects. project picks the dot colour (see Dot.vue)
+// papers that cite my projects. project picks the dot colour (see config.js)
 export default [
   {
     project: 'compromise',

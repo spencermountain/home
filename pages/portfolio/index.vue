@@ -14,24 +14,37 @@ import Y2023 from './years/2023.vue'
 import Y2024 from './years/2024.vue'
 import Y2025 from './years/2025.vue'
 import Y2026 from './years/2026.vue'
-import Citations from './Citations.vue'
-import Graph from './graph/index.vue'
+// import Graph from './graph/index.vue'
+// the content cards from /resume + /citations, without their page shells
+import ResumeCard from '~/pages/resume/resume.vue'
+import CitationsCard from '~/pages/citations/citations.vue'
+import Fold from './lib/Fold.vue'
+import Profile from './lib/Profile.vue'
+import config from './config.js'
 
-useHead({ title: '•' })
+// the page grey goes on <html> too, so scrolling past the top or bottom shows it rather than white
+useHead({ title: '•', htmlAttrs: { class: 'bg-[#f3f3f3]' } })
 // Defer images in older years until they approach the viewport.
 provide('imageLoading', 'lazy')
 </script>
 
 <template>
-  <!-- the portfolio keeps its own look: serif, 1.2rem text with a fixed 24px line-height -->
-  <div class="portfolio min-h-screen bg-white pt-5 font-serif text-[1.2rem] leading-6 text-[#4d4d4d]">
-    <!-- tiny header: back to the home page -->
-    <div class="col-left justify-start text-[0.8rem] italic group">
-      <NuxtLink to="/" class="border-b border-transparent ml-2 row text-grey-500! hover:text-grey-600"
-        ><span class="text-xl mr-2">〱&nbsp;</span>
-        <span class="text-grey-500!">spencer kelly</span>
-      </NuxtLink>
-      <div class="text-grey-400! ml-10 text-xs">computer programmer in Toronto</div>
+  <!-- the portfolio keeps its own look: serif, 1.2rem text with a fixed 24px line-height, on a light grey page.
+       each year is a card (see lib/Main.vue) -->
+  <div class="portfolio min-h-screen bg-[#f3f3f3] font-serif text-[1.2rem] leading-6 text-[#4d4d4d]">
+    <!-- the same top bar + back caret as /resume (its greys need the resume theme). no portfolio hover-border on it -->
+    <NavBar class="resume-theme [&_a:hover]:border-b-0">
+      <template #left><BackButton /></template>
+    </NavBar>
+    <!-- resume, then citations: two cards in a centred column, as wide as they are on their own pages (800px + the side padding).
+         resets the portfolio's text size, line-height + link hover-border, so the cards look as they do there -->
+    <div class="col mx-auto w-full max-w-[832px] px-2 text-base leading-normal sm:px-4 [&_a:hover]:border-b-0">
+      <!-- photo, name + job title, straight on the page -->
+      <Profile class="mt-2 mb-5" />
+      <!-- no title, so it can't be folded. embed: without the name + photo block, or the technology list -->
+      <Fold><ResumeCard embed /></Fold>
+      <!-- foldable, with its heading outside the card like the years - so the card's own title is off -->
+      <Fold id="citations" title="Citations"><CitationsCard :title="false" :max-height="config.citationsHeight" /></Fold>
     </div>
     <div class="mx-4">
       <Y2026 />
@@ -49,9 +62,9 @@ provide('imageLoading', 'lazy')
       <Y2014 />
       <Y2013 />
       <Y2012 />
-      <Citations />
       <div class="h-16" />
-      <Graph />
+      <!-- the timeline barchart, switched off for now -->
+      <!-- <Graph /> -->
     </div>
   </div>
 </template>

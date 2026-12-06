@@ -10,7 +10,7 @@ export default {
   pdf: `/resume/${filename}`, // what the download button fetches
   out: ['public/resume', '.output/public/resume'],
 
-  // -- paper --
+  // -- paper (used by index.vue) --
   page: 'A4',
   pageHeight: '297mm', // A4 is 210 x 297mm
   // white space around the printed page. it's padding on the card rather than a printer margin,

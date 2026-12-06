@@ -1,6 +1,5 @@
 <script setup>
-import './theme.css'
-import Card from './lib/Card.vue'
+import '~/assets/theme.css'
 import Top from './lib/Top.vue'
 import Split from './lib/Split.vue'
 import Bullets from './lib/Bullets.vue'
@@ -12,25 +11,25 @@ import Timeline from './lib/Timeline.vue'
 import Wires from './lib/Wires.vue'
 import CnTower from './lib/CnTower.vue'
 
-import { usePrintLinks } from './lib/printLinks.js'
 import { useFocus } from './lib/focus.js'
 import { basics, bullets, work as jobs, projects, ai, gallery, tech } from './data.js'
 
-defineProps({ clip: Boolean })
+// embed: for use inside another page. drops everything above the workplaces + projects (name, photo, intro, bullets) + the technology list
+defineProps({ embed: Boolean })
 // 'spencermountain.dev', the link text for the site
 const host = new URL(basics.url).host
 // what's hovered, and everything linked to it: a workplace, its projects + the lines between them (see lib/focus.js)
 const { focus, job, repo, item } = useFocus()
 // the photo + the site link light up together: true while either is hovered
 const me = ref(false)
-usePrintLinks()
 </script>
 
 <template>
-  <!-- the printable resume, on its own. takes all the width it's given -->
+  <!-- the resume card, on its own (embeddable in another page). takes all the width it's given.
+       paper size, page margins + print handling live in index.vue -->
   <div class="resume-theme col w-full grow font-(family-name:--font-body) text-black">
-    <Card :clip="clip">
-      <Top :href="basics.url" :lit="me" @hover="me = $event">
+    <Card>
+      <Top v-if="!embed" :href="basics.url" :lit="me" @hover="me = $event">
         <!-- two columns: name + subtitle on the left, location, site + email on the right. the location drops under the name when squeezed -->
         <template #head>
           <div class="flex w-full flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -83,7 +82,7 @@ usePrintLinks()
       </Top>
 
       <!-- the wires sit behind the columns: cards (and the hovered workplace) have a background, so a line only shows in the space between -->
-      <div class="relative mt-6 w-full">
+      <div class="relative w-full" :class="{ 'mt-6': !embed }">
         <Wires :lines="focus.lines" />
         <Split class="relative z-10">
           <template #left><Work :jobs="jobs" :on="focus.jobs" @hover="job" /></template>
@@ -111,7 +110,7 @@ usePrintLinks()
       <Gallery :items="gallery" class="my-auto pt-6" @hover="job" />
 
       <!-- at the bottom of the card, dipping into its bottom padding (the tech list hangs down into it) -->
-      <Timeline :jobs="jobs" :tech="tech" :on="focus.jobs" class="-mb-[10px] pt-6" @hover="job" />
+      <Timeline :jobs="jobs" :tech="embed ? null : tech" :on="focus.jobs" class="pt-6" :class="{ '-mb-[10px]': !embed }" @hover="job" />
     </Card>
   </div>
 </template>
