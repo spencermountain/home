@@ -82,7 +82,8 @@ const me = ref(false)
       </Top>
 
       <!-- the wires sit behind the columns: cards (and the hovered workplace) have a background, so a line only shows in the space between -->
-      <div class="relative w-full" :class="{ 'mt-6': !embed }">
+      <!-- embed: nothing above it, so a little extra room at the top of the card -->
+      <div class="relative w-full" :class="embed ? 'mt-4' : 'mt-6'">
         <Wires :lines="focus.lines" />
         <Split class="relative z-10">
           <template #left><Work :jobs="jobs" :on="focus.jobs" @hover="job" /></template>

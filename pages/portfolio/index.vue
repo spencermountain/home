@@ -19,7 +19,7 @@ import Y2026 from './years/2026.vue'
 import ResumeCard from '~/pages/resume/resume.vue'
 import CitationsCard from '~/pages/citations/citations.vue'
 import Fold from './lib/Fold.vue'
-import Profile from './lib/Profile.vue'
+import Hello from './lib/Hello.vue'
 import config from './config.js'
 
 // the page grey goes on <html> too, so scrolling past the top or bottom shows it rather than white
@@ -40,11 +40,13 @@ provide('imageLoading', 'lazy')
          resets the portfolio's text size, line-height + link hover-border, so the cards look as they do there -->
     <div class="col mx-auto w-full max-w-[832px] px-2 text-base leading-normal sm:px-4 [&_a:hover]:border-b-0">
       <!-- photo, name + job title, straight on the page -->
-      <Profile class="mt-2 mb-5" />
-      <!-- no title, so it can't be folded. embed: without the name + photo block, or the technology list -->
-      <Fold><ResumeCard embed /></Fold>
+      <Hello class="mt-2 mb-5" />
+      <!-- embed: without the name + photo block, or the technology list -->
+      <Fold id="work" title="Work" small><ResumeCard embed /></Fold>
       <!-- foldable, with its heading outside the card like the years - so the card's own title is off -->
-      <Fold id="citations" title="Citations"><CitationsCard :title="false" :max-height="config.citationsHeight" /></Fold>
+      <Fold id="citations" title="Citations" small
+        ><CitationsCard :title="false" :max-height="config.citationsHeight"
+      /></Fold>
     </div>
     <div class="mx-4">
       <Y2026 />

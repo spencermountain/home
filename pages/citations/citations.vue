@@ -12,6 +12,11 @@ defineProps({ maxHeight: { type: String, default: null }, title: { type: Boolean
 // how many papers cite each project, for the legend
 const counts = Object.groupBy(citations, (c) => c.project)
 Object.keys(counts).forEach((k) => (counts[k] = counts[k].length))
+
+// the papers grouped by year, newest year first: [{ year, items }]
+const groups = Object.entries(Object.groupBy(citations, (c) => c.year))
+  .map(([year, items]) => ({ year, items }))
+  .sort((a, b) => b.year - a.year)
 </script>
 
 <template>
@@ -26,11 +31,22 @@ Object.keys(counts).forEach((k) => (counts[k] = counts[k].length))
         </div>
         <Legend :counts="counts" />
       </div>
-      <!-- the list is a white, rounded box. the title + legend stay put: only the list scrolls (when there's a max height),
-           and it gets a border then, so it reads as something that scrolls. shrink-0 keeps each row its full height -->
-      <ul class="col-left mt-5 min-h-0 w-full gap-0.5 overflow-y-auto rounded-lg bg-white p-1 text-sm *:shrink-0" :class="{ 'border border-(--color-edge)': maxHeight }">
-        <Citation v-for="c in citations" :key="c.href" :item="c" />
-      </ul>
+      <!-- @container: the list goes to two columns when this is wide enough -->
+      <div class="@container col mt-5 min-h-0 w-full">
+        <!-- the list is a rounded box in the card's own colour, centred. one column: just wide enough for a row (500px) + its padding.
+             640px+ of room: the full width, in two columns.
+             the title + legend stay put: only the list scrolls (when there's a max height), and it gets a border then, so it reads as something that scrolls -->
+        <div class="min-h-0 w-full max-w-[510px] overflow-y-auto rounded-lg bg-foreground p-1 text-sm @[640px]:max-w-none" :class="{ 'border border-(--color-edge)': maxHeight }">
+          <!-- one block per year, newest first: a small year label, then that year's papers.
+               640px+: the papers sit two to a row, each exactly half the width, so every block lines up like a table -->
+          <section v-for="g in groups" :key="g.year" class="mb-2">
+            <h2 class="px-3 pt-1 text-xs font-bold text-lighter">{{ g.year }}</h2>
+            <ul class="flex flex-wrap">
+              <Citation v-for="c in g.items" :key="c.href" :item="c" class="w-full @[640px]:w-1/2" />
+            </ul>
+          </section>
+        </div>
+      </div>
     </Card>
   </div>
 </template>
