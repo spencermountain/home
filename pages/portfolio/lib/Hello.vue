@@ -16,7 +16,7 @@ const linkWidth = 150 // each link under the card, in px
 const hover = '#347c9e' // link hover colour: the blue of the name
 // the bullet card's lines. each can also take a `link`
 const bullets = [
-  { text: 'Software has barely even started.' },
+  { text: 'Software has barely even begun.' },
   { text: 'Clear information is always possible.' },
   { text: 'New internets should happen.' },
   { text: 'Cities are exciting.' }

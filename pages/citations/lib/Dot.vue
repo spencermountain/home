@@ -7,5 +7,5 @@ const color = computed(() => config.projects[props.project]?.color || 'steelblue
 </script>
 
 <template>
-  <span class="size-2.5 shrink-0 rounded-full" :style="{ backgroundColor: color }" />
+  <span class="size-4 shrink-0 rounded-sm" :style="{ backgroundColor: color }" />
 </template>

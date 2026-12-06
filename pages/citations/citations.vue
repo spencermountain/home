@@ -25,10 +25,10 @@ const groups = Object.entries(Object.groupBy(citations, (c) => c.year))
     <!-- min-h-0 lets the card shrink to the max height, rather than stretch to fit its list -->
     <Card class="min-h-0">
       <div class="flex w-full flex-wrap items-end justify-between gap-x-4 gap-y-2">
-        <div class="col-left">
-          <h1 v-if="title" class="mt-[5px] text-3xl font-bold text-[#347c9e]">{{ config.title }}</h1>
-          <p class="font-light" :class="{ '-mt-1': title }">{{ config.intro }}</p>
-        </div>
+        <!-- <div class="col-left"> -->
+        <!-- <h1 v-if="title" class="mt-[5px] text-3xl font-bold text-[#347c9e]">{{ config.title }}</h1> -->
+        <!-- <p class="font-light" :class="{ '-mt-1': title }">{{ config.intro }}</p> -->
+        <!-- </div> -->
         <Legend :counts="counts" />
       </div>
       <!-- @container: the list goes to two columns when this is wide enough -->
@@ -36,7 +36,10 @@ const groups = Object.entries(Object.groupBy(citations, (c) => c.year))
         <!-- the list is a rounded box in the card's own colour, centred. one column: just wide enough for a row (500px) + its padding.
              640px+ of room: the full width, in two columns.
              the title + legend stay put: only the list scrolls (when there's a max height), and it gets a border then, so it reads as something that scrolls -->
-        <div class="min-h-0 w-full max-w-[510px] overflow-y-auto rounded-lg bg-foreground p-1 text-sm @[640px]:max-w-none" :class="{ 'border border-(--color-edge)': maxHeight }">
+        <div
+          class="min-h-0 w-full max-w-[510px] overflow-y-auto rounded-lg bg-foreground p-1 text-sm @[640px]:max-w-none"
+          :class="{ 'border border-(--color-edge)': maxHeight }"
+        >
           <!-- one block per year, newest first: a small year label, then that year's papers.
                640px+: the papers sit two to a row, each exactly half the width, so every block lines up like a table -->
           <section v-for="g in groups" :key="g.year" class="mb-2">

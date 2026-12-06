@@ -20,6 +20,7 @@ import ResumeCard from '~/pages/resume/resume.vue'
 import CitationsCard from '~/pages/citations/citations.vue'
 import Fold from './lib/Fold.vue'
 import Hello from './lib/Hello.vue'
+import Email from './lib/Email.vue'
 import config from './config.js'
 
 // the page grey goes on <html> too, so scrolling past the top or bottom shows it rather than white
@@ -35,6 +36,8 @@ provide('imageLoading', 'lazy')
     <!-- the same top bar + back caret as /resume (its greys need the resume theme). no portfolio hover-border on it -->
     <NavBar class="resume-theme [&_a:hover]:border-b-0">
       <template #left><BackButton /></template>
+      <!-- copies the email address -->
+      <template #right><Email /></template>
     </NavBar>
     <!-- resume, then citations: two cards in a centred column, as wide as they are on their own pages (800px + the side padding).
          resets the portfolio's text size, line-height + link hover-border, so the cards look as they do there -->

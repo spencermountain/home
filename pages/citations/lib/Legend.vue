@@ -9,8 +9,6 @@ defineProps({ counts: Object })
 <template>
   <!-- key for the dots: one entry per project, with how many papers cite it -->
   <ul class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-lighter">
-    <li v-for="(p, key) in config.projects" :key="key" class="row-left gap-1.5">
-      <Dot :project="key" />{{ p.label }} <span class="text-lightest">{{ counts[key] || 0 }}</span>
-    </li>
+    <li v-for="(p, key) in config.projects" :key="key" class="row-left gap-1.5"><Dot :project="key" />{{ p.label }}</li>
   </ul>
 </template>

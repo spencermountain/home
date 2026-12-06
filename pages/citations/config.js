@@ -4,7 +4,7 @@ import colors from '~/assets/colors.js'
 export default {
   home: '/',
   title: 'Citations',
-  intro: 'Academic papers that cite my open-source projects.',
+  intro: '',
   // dot colour + label for each project
   projects: {
     compromise: { label: 'compromise', color: colors.blue },
