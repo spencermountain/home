@@ -143,6 +143,48 @@ export default [
     source: 'University of Lisbon',
     year: 2023
   },
+  {
+    project: 'compromise',
+    href: 'https://www.cs.usfca.edu/~apjoshi/papers/2022-Diabetes-Vis.pdf',
+    title: 'Speech-based Data Exploration for Diabetes Management among Older Adults',
+    source: 'University of Pune',
+    year: 2022
+  },
+  {
+    project: 'wtf_wikipedia',
+    href: 'https://www.researchgate.net/profile/Nataliia-Romanyshyn/publication/372133776_Data-Driven_Approach_to_Automated_Hypernym_Hierarchy_Construction_for_the_Ukrainian_WordNet/links/64a5c44d8de7ed28ba7abad7/Data-Driven-Approach-to-Automated-Hypernym-Hierarchy-Construction-for-the-Ukrainian-WordNet.pdf',
+    title: 'Data-Driven Approach to Automated Hypernym Hierarchy Construction for the Ukrainian WordNet',
+    source: 'Ukrainian Catholic University',
+    year: 2023
+  },
+  {
+    project: 'compromise',
+    href: 'https://dj.univ-danubius.ro/index.php/DD/article/view/2405',
+    title: 'Application of the Fibonacci Series in Natural Language Processing',
+    source: 'Danubius International University',
+    year: 2023
+  },
+  {
+    project: 'compromise',
+    href: 'https://arxiv.org/abs/2009.02374',
+    title: 'Literal Encoding: Text is a first-class data encoding',
+    source: 'Uncharted Software Inc',
+    year: 2020
+  },
+  {
+    project: 'compromise',
+    href: 'https://search.arxiv.org/paper.jsp?r=2405.15571&qid=1796651609691ler_nCnN_1976817316',
+    title: 'RCInvestigator: Towards Better Investigation of Anomaly Root Causes in Cloud Computing Systems',
+    source: 'Zhejiang University',
+    year: 2024
+  },
+  // {
+  //   project: '',
+  //   href: '',
+  //   title: '',
+  //   source: '',
+  //   year: null
+  // },
 
   {
     project: 'compromise',
