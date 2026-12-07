@@ -2,6 +2,150 @@
 export default [
   {
     project: 'compromise',
+    href: 'https://www.scitepress.org/Papers/2021/103195/103195.pdf',
+    title: 'Distributed Serverless Chat Bot Networks using Mobile Agents',
+    source: 'University of Bremen',
+    year: 2021
+  },
+
+  {
+    project: 'wtf_wikipedia',
+    href: 'https://www.mdpi.com/2076-3417/11/16/7401',
+    title: 'Fostering the Creation of Personalized Content for Cultural Visits',
+    source: 'Istituto di Scienze della Cognizione',
+    year: 2021
+  },
+
+  {
+    project: 'compromise',
+    href: 'https://arxiv.org/abs/2605.31167',
+    title: 'LLM-FACETS: A Privacy-Preserving Framework for Evaluating LLM Transparency and Accountability',
+    source: 'University of Luxembourg',
+    year: 2026
+  },
+
+  {
+    project: 'wtf_wikipedia',
+    href: 'https://dl.acm.org/doi/abs/10.1145/3731120.3744606',
+    title: 'Evaluating List Construction and Temporal Understanding capabilities of Large Language Models',
+    source: '',
+    year: 2025
+  },
+  {
+    project: 'wtf_wikipedia',
+    href: 'https://aclanthology.org/2022.gem-1.51.pdf',
+    title: 'Improving the Consistency of Abstractive Summarization by Constraining Beam Search',
+    source: 'Allen Institute for AI',
+    year: 2022
+  },
+
+  {
+    project: 'compromise',
+    href: 'https://dl.acm.org/doi/abs/10.1145/3404983.3405508',
+    title: 'A chatbot response generation system',
+    source: 'Karlsruhe Institute of Technology',
+    year: 2020
+  },
+
+  {
+    project: 'wtf_wikipedia',
+    href: 'https://arcadia.sba.uniroma3.it/handle/2307/40665',
+    title: 'AI-Based Systems to Help Teachers in Building, Sharing and Sequencing Didactic Materials',
+    source: 'Roma Tre University',
+    year: 2018
+  },
+
+  {
+    project: 'compromise',
+    href: 'https://www.jstage.jst.go.jp/article/wii/21/0/21_32/_article/-char/ja/',
+    title: 'Multi-Instruction Following Problem for Educational Systems',
+    source: 'Tokyo Gakugei University',
+    year: 2025
+  },
+
+  {
+    project: 'compromise',
+    href: 'https://ieeexplore.ieee.org/abstract/document/11261423',
+    title: 'Casper: Prompt Sanitization for Protecting User Privacy in Web-Based Large Language Models',
+    source: 'IEEE',
+    year: null
+  },
+
+  {
+    project: 'compromise',
+    href: 'https://webthesis.biblio.polito.it/37618/',
+    title: 'Browser Extension to Address Cognitive Disabilities, Neurodivergences and Other Related Conditions',
+    source: 'Universidad Politécnica de Madrid',
+    year: 2025
+  },
+
+  {
+    project: 'compromise',
+    href: 'https://dl.acm.org/doi/full/10.1145/3785651.3831500',
+    title: 'JENNIE: Joint Expression of Narrative, Nurturing, Inquiry, and Engagement',
+    source: 'Virginia Tech',
+    year: 2026
+  },
+
+  {
+    project: 'compromise',
+    href: 'https://sol.sbc.org.br/index.php/wics/article/view/43232',
+    title: 'Privacy Mediation for Interactions with Large Language Models',
+    source: 'Universidade de Sao Paulo',
+    year: 2026
+  },
+  {
+    project: 'compromise',
+    href: 'https://opus.bibliothek.uni-augsburg.de/opus4/130887',
+    title: 'Low-resource-aware natural language processing in German medical texts',
+    source: 'Universität Augsburg',
+    year: 2026
+  },
+  {
+    project: 'compromise',
+    href: 'https://arxiv.org/abs/2210.07897',
+    title: 'A Serverless Publish/Subscribe System',
+    source: 'Technical University of Munich',
+    year: 2022
+  },
+  {
+    project: 'wtf_wikipedia',
+    href: 'https://repository.tudelft.nl/file/File_4a12cf93-5488-4263-a105-7a3da334d4cc',
+    title: 'TimelineQA: Benchmark for List And Temporal Understanding',
+    source: 'Delft University of Technology',
+    year: 2024
+  },
+  {
+    project: 'wtf_wikipedia',
+    href: 'https://dspace.zcu.cz/items/9ec24c01-05d6-4bf2-8826-77e14a209ba1',
+    title: 'Extracting Graph Data from Wikipedia',
+    source: 'University of West Bohemia, Pilsen',
+    year: 2016
+  },
+  {
+    project: 'compromise',
+    href: 'https://files.ifi.uzh.ch/CSG/staff/rodrigues/extern/theses/is-lucaspelloni.pdf',
+    title: 'Parsing Information from PDF Papers to Match With EUREKA Addresses',
+    source: 'University of Zurich',
+    year: 2019
+  },
+  {
+    project: 'compromise',
+    href: 'https://norma.ncirl.ie/5046/',
+    title: 'Smart Coding Journal: Technical Report ',
+    source: 'National College of Ireland',
+    year: 2021
+  },
+  {
+    project: 'compromise',
+    href: 'https://arxiv.org/abs/2312.10822',
+    title: 'Validation of Rigorous Requirements Specifications and Document Automation with the ITLingo RSL Language',
+    source: 'University of Lisbon',
+    year: 2023
+  },
+
+  {
+    project: 'compromise',
     href: 'https://arxiv.org/abs/1901.05350',
     title: 'TensorFlow.js: Machine Learning for the Web and Beyond',
     source: 'Google',
@@ -57,7 +201,7 @@ export default [
     year: 2017
   },
   {
-    project: 'wikipedia',
+    project: 'wtf_wikipedia',
     href: 'https://otik.uk.zcu.cz/handle/11025/23829',
     title: 'Wikipedia graph data retrieval',
     source: 'University of West Bohemia',
@@ -99,7 +243,7 @@ export default [
     year: 2011
   },
   {
-    project: 'freebase',
+    project: 'wtf_wikipedia',
     href: 'https://www.slideshare.net/marti_hearst/the-future-of-search-keynote-at-iknow-2010',
     title: 'The future of Search',
     source: 'UC Berkeley',
