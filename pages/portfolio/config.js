@@ -5,7 +5,7 @@ export default {
   // years before this one start folded shut. 2012 (the first year) = everything open
   openFrom: 2020,
   // max height of the citations card, before its list scrolls
-  citationsHeight: '400px',
+  citationsHeight: '500px',
   // the colour bar under the profile photo. the same idea as the resume's, with its own palette
   strip: {
     colors: ['#335799', '#6699cc', '#f2c0bb', '#6accb2'],

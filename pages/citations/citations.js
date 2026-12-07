@@ -68,7 +68,7 @@ export default [
     href: 'https://ieeexplore.ieee.org/abstract/document/11261423',
     title: 'Casper: Prompt Sanitization for Protecting User Privacy in Web-Based Large Language Models',
     source: 'IEEE',
-    year: null
+    year: 2025
   },
 
   {

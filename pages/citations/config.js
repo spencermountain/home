@@ -7,9 +7,8 @@ export default {
   intro: '',
   // dot colour + label for each project
   projects: {
-    compromise: { label: 'compromise', color: colors.blue },
-    wikipedia: { label: 'wtf_wikipedia', color: colors.sea },
-    freebase: { label: 'freebase', color: colors.green },
-    simple: { label: 'simple english', color: colors.pink }
+    wtf_wikipedia: { label: 'wtf_wikipedia', color: '#EABFBE' },
+    compromise: { label: 'compromise', color: '#60ABCF' },
+    simple: { label: 'simple-english', color: '#D28A88' }
   }
 }

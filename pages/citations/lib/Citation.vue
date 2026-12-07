@@ -3,7 +3,7 @@ import Dot from './Dot.vue'
 import config from '../config.js'
 
 // small coloured circle marking which project a citation is about
-const color = computed(() => config.projects[props.project]?.color || 'steelblue')
+// const color = computed(() => config.projects[props.project]?.color || 'steelblue')
 // item: { project, href, title, source }. the year isn't shown: the list groups by it
 defineProps({ item: Object })
 </script>
@@ -20,8 +20,8 @@ defineProps({ item: Object })
       <!-- project dot + title -->
       <div class="flex items-baseline gap-2.5">
         <div
-          class="size-1.5 rounded-full"
-          :style="{ backgroundColor: config.projects[project]?.color || 'steelblue' }"
+          class="size-2 min-w-2 min-h-2 rounded-full"
+          :style="{ backgroundColor: config.projects[item.project]?.color || 'red' }"
         ></div>
         <!-- <Dot :project="item.project" class="self-start mt-[5px] transition-shadow duration-75 group-hover:shadow-[0_1px_2px_rgba(0,0,0,0.2)] group-focus-visible:shadow-[0_1px_2px_rgba(0,0,0,0.2)]" /> -->
         <!-- a stroke rather than a bold font, so no text moves -->

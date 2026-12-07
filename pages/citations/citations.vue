@@ -43,7 +43,7 @@ const groups = Object.entries(Object.groupBy(citations, (c) => c.year))
           <!-- one block per year, newest first: a small year label, then that year's papers.
                640px+: the papers sit two to a row, each exactly half the width, so every block lines up like a table -->
           <section v-for="g in groups" :key="g.year" class="mb-2">
-            <h2 class="px-3 pt-1 text-xs font-bold text-lighter">{{ g.year }}</h2>
+            <h2 class="px-3 pt-1 text-xs font-bold text-lighter pt-5">{{ g.year }}</h2>
             <ul class="flex flex-wrap">
               <Citation v-for="c in g.items" :key="c.href" :item="c" class="w-full @[640px]:w-1/2" />
             </ul>

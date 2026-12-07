@@ -15,7 +15,7 @@ provide('imageLoading', 'eager')
         <div class="col-right">
           <Img
             src="/2026/selection.webp"
-            width="500px"
+            width="300px"
             above="Traffic-analysis application rolled-out within the city"
           />
           <Img
@@ -46,8 +46,8 @@ provide('imageLoading', 'eager')
         </div>
 
         <div class="mt-8 row items-middle!">
-          <Img src="/2026/world-2.jpg" width="180px" />
-          <Img src="/2026/nice.jpg" width="220px" above="turned 40" caption="who cares though" />
+          <Img src="/2026/world-2.jpg" width="180px" above="turned 40" />
+          <Img src="/2026/nice.jpg" width="220px" class="mt-6" caption="who cares though" />
           <!-- <Img src="/2026/forty.jpg" width="220px" caption="" /> -->
           <!-- <Img src="/2026/rem.jpg" caption="the REM opened" /> -->
         </div>
@@ -66,7 +66,7 @@ provide('imageLoading', 'eager')
           <Img src="/2026/vibecode-crop.jpg" width="460px" class="ml-8" caption="really took this as a sign" />
         </div>
         <div class="mt-18 row">
-          <Img src="/2026/nlp.webp" width="300px" />
+          <Img src="/2026/nlp.webp" width="300px" caption="multilingual root alignment" />
           <Img src="/2026/git-1.webp" />
           <!-- <Img src="/2026/pr.jpg" /> -->
         </div>
@@ -75,9 +75,15 @@ provide('imageLoading', 'eager')
           <Img src="/2026/git-2.webp" />
           <Img src="/2026/compromise.jpg" />
         </div>
+        <Img
+          src="/2026/ja-thesis.jpg"
+          class="my-12"
+          href="https://www.jstage.jst.go.jp/article/wii/21/0/21_32/_article/-char/ja/"
+          caption="<i class='text-xs'>Multi-Instruction Following Problem for Educational Systems</i>"
+        />
 
         <div class="row-left w-full mt-8">
-          <Img src="/2026/cn-tower.jpg" width="300px" class="mt-0! pt-0!" caption="still love it here" />
+          <Img src="/2026/cn-tower.jpg" width="300px" class="mt-0! pt-0!" caption="still love it here relentlessly" />
           <Img src="/2026/toronto-4.jpg" width="180px" />
           <div class="mt-12 col">
             <Img src="/2026/signs.jpg" width="200px" />
