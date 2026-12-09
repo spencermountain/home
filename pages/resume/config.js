@@ -10,12 +10,12 @@ export default {
   pdf: `/resume/${filename}`, // what the download button fetches
   out: ['public/resume', '.output/public/resume'],
 
-  // -- paper (used by index.vue) --
-  page: 'A4',
-  pageHeight: '297mm', // A4 is 210 x 297mm
+  // -- paper --
+  // US Letter: the standard in Canada + the US. `pnpm pdf` + ctrl+p both print on it. `name` is a css @page size, width + height are in mm
+  paper: { name: 'Letter', width: 215.9, height: 279.4 },
   // white space around the printed page. it's padding on the card rather than a printer margin,
-  // so it survives 'margins: none' and other print settings. 12mm is near the low end of what's safe to print
-  margin: { y: '12mm', x: '14mm' },
+  // so it survives 'margins: none' and other print settings. 10mm top + bottom is what fits one Letter page - about the least that's safe to print
+  margin: { y: '10mm', x: '14mm' },
   // card padding on screen - tighter than the print margin
   pad: { y: '1.25rem', x: '1.5rem' },
 

@@ -53,6 +53,18 @@ await page.emulateMedia({ media: 'print' })
 await page.goto(url, { waitUntil: 'networkidle' })
 await page.waitForSelector('.h-resume')
 await page.evaluate(() => document.fonts.ready)
+// how much height is spare on the page. the viewport is set to the paper's size, only to measure this
+const { paper } = config
+const px = (mm) => Math.round((mm * 96) / 25.4)
+await page.setViewportSize({ width: px(paper.width), height: px(paper.height) })
+// the card stretches to fill the page: its natural height is what's left when that is switched off
+const spare = await page.evaluate(() => {
+  const card = document.querySelector('.h-resume .card')
+  card.style.minHeight = '0'
+  const left = innerHeight - card.offsetHeight
+  card.style.minHeight = ''
+  return left
+})
 const raw = await page.pdf({
   preferCSSPageSize: true, // use @page size + margin from config.js
   printBackground: true,
@@ -88,7 +100,7 @@ const xmp = `<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
   <rdf:Description rdf:about=""
     xmlns:dc="http://purl.org/dc/elements/1.1/"
     xmlns:xmp="http://ns.adobe.com/xap/1.0/"
-    xmlns:pdf="http://ns.adobe.com/pdf/1.3/"
+    xmlns:pdf="http://ns.adobe.com/pdf/1.3/">
    <dc:format>application/pdf</dc:format>
    <dc:title><rdf:Alt><rdf:li xml:lang="x-default">${esc(title)}</rdf:li></rdf:Alt></dc:title>
    <dc:creator><rdf:Seq><rdf:li>${esc(basics.name)}</rdf:li></rdf:Seq></dc:creator>
@@ -104,7 +116,8 @@ const xmp = `<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
  </rdf:RDF>
 </x:xmpmeta>
 <?xpacket end="w"?>`
-const xmpStream = pdf.context.stream(xmp, { Type: 'Metadata', Subtype: 'XML' })
+// as utf-8 bytes: given a string, pdf-lib writes one byte per character, which breaks the byte-order mark (and any accent)
+const xmpStream = pdf.context.stream(Buffer.from(xmp, 'utf8'), { Type: 'Metadata', Subtype: 'XML' })
 pdf.catalog.set(PDFName.of('Metadata'), pdf.context.register(xmpStream))
 
 // machine-readable copies of the content, as pdf attachments (PDF/A-3 'associated files')
@@ -128,4 +141,4 @@ for (const dir of out) {
   await writeFile(join(dir, config.filename), bytes)
   await writeFile(join(dir, 'resume.json'), jsonResume)
 }
-console.log(`✓ ${config.filename} (${pages} page, ${(bytes.length / 1024).toFixed(0)}kb) -> ${out.join(', ')}`)
+console.log(`✓ ${config.filename} (${paper.name}, ${pages} page, ${spare}px spare, ${(bytes.length / 1024).toFixed(0)}kb) -> ${out.join(', ')}`)

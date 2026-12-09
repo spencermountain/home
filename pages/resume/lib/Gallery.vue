@@ -5,7 +5,7 @@ defineProps({ items: Array })
 defineEmits(['hover'])
 
 const width = '170px' // of each picture
-const printWidth = '160px' // a touch smaller in the pdf, so two rows fit on the page
+const printWidth = '134px' // smaller in the pdf, so two rows fit on one Letter page
 const printCount = 6 // pictures that make it into the pdf (two rows of three)
 
 // every picture in the folder, by filename
@@ -28,6 +28,8 @@ const src = (name) => files[Object.keys(files).find((k) => k.endsWith(`/${name}`
         <component
           :is="g.link ? 'a' : 'div'"
           :href="g.link || null"
+          :target="g.link ? '_blank' : null"
+          :rel="g.link ? 'noopener' : null"
           data-screen-link
           @mouseenter="g.job && $emit('hover', g.job)" @focus="g.job && $emit('hover', g.job)"
           @mouseleave="g.job && $emit('hover', null)" @blur="g.job && $emit('hover', null)"

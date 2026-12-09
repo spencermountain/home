@@ -23,7 +23,14 @@ const pct = (n) => (100 * n) / (end.value - start.value)
 // one bar per job, in its list colour. where two jobs overlap, the one that started later sits on top
 const bars = computed(() =>
   props.jobs
-    .map((j, i) => ({ name: j.name, url: j.url, year: j.startDate.slice(0, 4), color: colorAt(i), from: num(j.startDate), to: num(j.endDate) }))
+    .map((j, i) => ({
+      name: j.name,
+      url: j.url,
+      year: j.startDate.slice(0, 4),
+      color: colorAt(i),
+      from: num(j.startDate),
+      to: num(j.endDate)
+    }))
     .sort((a, b) => a.from - b.from)
 )
 </script>
@@ -40,6 +47,8 @@ const bars = computed(() =>
         v-for="(b, i) in bars"
         :key="b.name"
         :href="b.url"
+        target="_blank"
+        rel="noopener"
         data-screen-link
         :aria-label="b.name"
         class="absolute no-underline transition-all duration-75"
@@ -49,8 +58,10 @@ const bars = computed(() =>
           { 'rounded-l-full': !i, 'rounded-r-full': b.to === end }
         ]"
         :style="{ left: pct(b.from - start) + '%', width: pct(b.to - b.from) + '%', background: b.color }"
-        @mouseenter="$emit('hover', b.name)" @focus="$emit('hover', b.name)"
-        @mouseleave="$emit('hover', null)" @blur="$emit('hover', null)"
+        @mouseenter="$emit('hover', b.name)"
+        @focus="$emit('hover', b.name)"
+        @mouseleave="$emit('hover', null)"
+        @blur="$emit('hover', null)"
       >
         <span
           v-if="solo && on[0] === b.name"
@@ -59,7 +70,9 @@ const bars = computed(() =>
           >{{ b.name }}</span
         >
         <!-- sits on the same line as the first + last year, which hide to make way for it -->
-        <Year v-if="solo && on[0] === b.name" class="absolute top-full left-0 mt-0.5 text-xs whitespace-nowrap">{{ b.year }}</Year>
+        <Year v-if="solo && on[0] === b.name" class="absolute top-full left-0 mt-0.5 text-xs whitespace-nowrap">{{
+          b.year
+        }}</Year>
       </a>
     </div>
     <!-- first + last year tucked under each end (hidden while a single bar is showing its own start year), with any marks from config centred on their date -->
@@ -77,9 +90,15 @@ const bars = computed(() =>
     <!-- a small pale list of technologies (a grey half-way between lighter + lightest, so it survives printing) after a paler, tilted heart, on its own line under the years, so it has the full width before it wraps.
          phones (stacked layout, no page to fit): more room above it + between its lines. text-balance folds it into even rows when it wraps.
          right-aligned, and padded in from the last year by `techPad` -->
-    <p v-if="tech" class="mt-2 w-full text-right text-xs leading-5 text-balance text-[#8d909d] sm:-mt-1.5 sm:leading-4" :style="{ paddingRight: techPad }">
-      <span class="mr-1.5 inline-block -rotate-[12deg] text-[13px] text-lightest">{{ heart }}</span
-      >{{ tech.join(' • ') }}
+    <!-- 'Skills:' is the heading resume parsers look for. it's the first text in the line, so it's read right before the list -->
+    <p
+      v-if="tech"
+      class="mt-2 w-full text-right text-xs leading-5 text-balance text-[#8d909d] sm:-mt-1.5 sm:leading-4"
+      :style="{ paddingRight: techPad }"
+    >
+      <span class="mr-1.5">Skills:</span>
+      <!-- <span class="mr-1.5 inline-block -rotate-[12deg] text-[13px] text-lightest">{{ heart }}</span> -->
+      {{ tech.join(' • ') }}
     </p>
   </figure>
 </template>

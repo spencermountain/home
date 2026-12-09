@@ -29,7 +29,7 @@ provide('imageLoading', 'eager')
       <div class="col-left mt-2">
         <div class="mt-0 text-xs row items-end!">
           <Img src="/2026/collision-selection.jpg" caption="am very proud of it" />
-          <Img src="/2026/Crash.svg" width="60px" class="shadow-none!" />
+          <!-- <Img src="/2026/Crash.svg" width="60px" class="shadow-none!" /> -->
 
           <div class="col-left mt-2">
             <!-- <Img src="/2026/barchart.jpg" width="340px" /> -->
@@ -79,7 +79,7 @@ provide('imageLoading', 'eager')
           src="/2026/ja-thesis.jpg"
           class="my-12"
           href="https://www.jstage.jst.go.jp/article/wii/21/0/21_32/_article/-char/ja/"
-          caption="<i class='text-xs'>Multi-Instruction Following Problem for Educational Systems</i>"
+          caption="<i class='text-xs'>google-scholared myself again</i>"
         />
 
         <div class="row-left w-full mt-8">

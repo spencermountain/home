@@ -7,7 +7,7 @@ export const basics = {
   name: 'Spencer Kelly',
   label: 'Software developer, AI',
   email: 'spencermountain@gmail.com',
-  url: 'https://spencermountain.dev',
+  url: 'https://spencermountain.dev/portfolio',
   location: { city: 'Toronto', region: 'Ontario', countryCode: 'CA', country: 'Canada' },
   // summary is plain text for machines; `intro` is the on-page version with a link
   summary: 'Author of compromise, popular open-source NLP library',
@@ -93,10 +93,12 @@ export const bullets = [
 
 // -- work history --
 // jobs, newest first. the order sets each one's colour (see colorAt)
+// `position` is the job title: shown before the description, on the same line. resume parsers (workday...) expect one per job
 export const work = [
   {
     name: 'City of Toronto',
     url: 'https://www.toronto.ca/services-payments/streets-parking-transportation/road-safety/big-data-innovation-team/',
+    position: 'Data Science',
     startDate: '2024-03',
     endDate: '2026-09',
     description: 'Transportation analytics',
@@ -105,22 +107,25 @@ export const work = [
   {
     name: 'Fluent',
     url: 'https://www.fluent.co/',
+    position: 'Data Science',
     startDate: '2021-04',
     endDate: '2023-10',
-    description: 'Language-learning startup',
+    description: 'Language-Learning',
     summary: 'Inline webpage modification'
   },
   {
     name: 'MBI Health',
     url: 'https://mbihealthcaretechnologies.com/',
+    position: 'Data Science',
     startDate: '2019-07',
     endDate: '2021-03',
-    description: 'Clinical record analysis',
+    description: 'Clinical Records',
     summary: 'Medical transcript and diagnosis parser'
   },
   // {
   //   name: 'Venngage',
   //   url: 'https://venngage.com/',
+  //   position: '',
   //   startDate: '2019-02',
   //   endDate: '2019-08',
   //   description: 'Infographics startup',
@@ -129,22 +134,25 @@ export const work = [
   {
     name: 'Small Wins',
     url: 'https://www.linkedin.com/company/-begin/home/',
+    position: 'Full Stack',
     startDate: '2017-12',
     endDate: '2019-04',
-    description: 'Calendar startup',
+    description: 'Calendar Startup',
     summary: 'Chat interface / Desktop app'
   },
   {
     name: 'Govinvest',
     url: 'https://govinvest.com/',
+    position: 'Full Stack',
     startDate: '2015-10',
     endDate: '2017-07',
-    description: 'Financial modeling',
+    description: 'Financial Modeling',
     summary: 'American Municipal pension liabilities'
   },
   // {
   //   name: 'KMStandards',
   //   url: 'https://www.linkedin.com/company/contractstandards/home/',
+  //   position: '',
   //   startDate: '2015-07',
   //   endDate: '2016-01',
   //   description: 'Legal contract analysis',
@@ -153,9 +161,10 @@ export const work = [
   {
     name: 'State.com',
     url: 'https://en.wikipedia.org/wiki/State_(website)',
+    position: 'Full Stack',
     startDate: '2010-12',
     endDate: '2015-10',
-    description: 'Social network',
+    description: 'Social Network',
     summary: 'Wikipedia + Wordnet integration'
   }
 ]
@@ -300,8 +309,21 @@ export const uses = {
   'State.com': ['compromise']
 }
 
-// technologies i like to use, listed small under the timeline. also exported as JSON Resume `skills` + schema.org `knowsAbout`
-export const tech = ['nodejs', 'duckdb', 'svelte', 'typescript', 'rust', 'wasm', 'ffmpeg', 'vue', 'd3', 'react']
+// technologies i like to use, listed small under the timeline, after a 'Skills:' label. also exported as JSON Resume `skills` + schema.org `knowsAbout`.
+// spelled the official way, as resume parsers match skills by exact name
+export const tech = [
+  'TypeScript',
+  'Nodejs',
+  'Data Visualization',
+  'DuckDB',
+  'Rust',
+  'Svelte',
+  'Vue',
+  'D3',
+  'Wasm',
+  'React',
+  'FFmpeg'
+]
 
 // -- colours --
 // one hex per line. they colour the work history in order (dots + timeline bars), and draw left-to-right in the bar under the photo.

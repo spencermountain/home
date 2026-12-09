@@ -5,7 +5,7 @@ import { basics, keywords } from './data.js'
 import { toJsonLd } from './lib/schema.js'
 import { usePrintLinks } from './lib/printLinks.js'
 
-const clip = false // cut the card at one A4 page
+const clip = false // cut the card at one page (config.paper)
 
 // <head> metadata, for search engines, link previews, resume parsers + AI crawlers
 const title = `${basics.name} - Resume`
@@ -36,12 +36,12 @@ useHead({
 })
 
 // -- paper + print. all of it lives here, so resume.vue stays a plain card that can be embedded elsewhere --
-const { page, pageHeight, margin, pad } = config
+const { paper, margin, pad } = config
 // @page can't read css vars, so it's injected as a string (and removed when leaving the page).
 // no printer margin: the card pads itself in print (see the styles below).
 // the page canvas is forced white, so no sliver of it can show around the card
-useHead({ style: [{ innerHTML: `@page{size:${page};margin:0}@media print{html,body{background:#fff}}` }] })
-const vars = { '--pad-y': pad.y, '--pad-x': pad.x, '--margin-y': margin.y, '--margin-x': margin.x, '--page-h': pageHeight }
+useHead({ style: [{ innerHTML: `@page{size:${paper.name};margin:0}@media print{html,body{background:#fff}}` }] })
+const vars = { '--pad-y': pad.y, '--pad-x': pad.x, '--margin-y': margin.y, '--margin-x': margin.x, '--page-h': `${paper.height}mm` }
 // screen-only links lose their href while printing
 usePrintLinks()
 </script>

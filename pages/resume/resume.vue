@@ -42,11 +42,13 @@ const me = ref(false)
               <!-- the tower's base sits on the text's baseline. the negative top margin lets it rise into the card's top padding instead of pushing this line down -->
               <p class="flex items-end text-[0.8rem] text-lighter">
                 {{ basics.location.city }}, {{ basics.location.country }}
-                <CnTower :size="30" class="-mt-4 mb-1 ml-2 rotate-355" />
+                <CnTower :size="25" class="-mt-3 mb-1 ml-2 rotate-355" />
               </p>
               <!-- the site: a light link - small, plain blue, no underline. it's only underlined on hover, keyboard focus, or while the photo is hovered -->
               <a
                 :href="basics.url"
+                target="_blank"
+                rel="noopener"
                 :data-on="me || null"
                 class="text-[13px] whitespace-nowrap no-underline data-on:underline data-on:decoration-blue"
                 @mouseenter="me = true"
@@ -73,6 +75,8 @@ const me = ref(false)
             {{ basics.intro.pre
             }}<a
               :href="basics.intro.url"
+              target="_blank"
+              rel="noopener"
               class="whitespace-nowrap no-underline transition-colors duration-100 hover:text-(--color-azure) focus-visible:text-(--color-azure) hover:underline focus-visible:underline hover:decoration-(--color-azure) focus-visible:decoration-(--color-azure) hover:[-webkit-text-stroke:0.6px] focus-visible:[-webkit-text-stroke:0.6px]"
               >{{ basics.intro.link }}</a
             >{{ basics.intro.post }}
@@ -82,10 +86,11 @@ const me = ref(false)
       </Top>
 
       <!-- the wires sit behind the columns: cards (and the hovered workplace) have a background, so a line only shows in the space between -->
+      <!-- print: no wires, and the columns go back into the normal flow - a raised (z-index) box is written into the pdf last, so resume parsers would read the work history after the pictures -->
       <!-- embed: nothing above it, so a little extra room at the top of the card -->
-      <div class="relative w-full" :class="embed ? 'mt-4' : 'mt-6'">
+      <div class="relative w-full print:static" :class="embed ? 'mt-4' : 'mt-6'">
         <Wires :lines="focus.lines" />
-        <Split class="relative z-10">
+        <Split class="relative z-10 print:static">
           <template #left><Work :jobs="jobs" :on="focus.jobs" @hover="job" /></template>
           <template #right>
             <!-- stacked (phones): as wide as a workplace + centred like them, so the two blocks line up -->
@@ -100,7 +105,7 @@ const me = ref(false)
                 :lit="focus.repos.length ? focus.repos.includes(p.name) : null"
                 @hover="repo"
               />
-              <h2 class="mt-1.5 -mb-1 -ml-4 text-sm text-lighter">AI involvement:</h2>
+              <h2 class="mt-1.5 -mb-1 -ml-4 text-sm text-lighter">Research:</h2>
               <Links :items="ai" @hover="item" />
             </div>
           </template>
@@ -111,7 +116,14 @@ const me = ref(false)
       <Gallery :items="gallery" class="my-auto pt-6" @hover="job" />
 
       <!-- at the bottom of the card, dipping into its bottom padding (the tech list hangs down into it) -->
-      <Timeline :jobs="jobs" :tech="embed ? null : tech" :on="focus.jobs" class="pt-6" :class="{ '-mb-[10px]': !embed }" @hover="job" />
+      <Timeline
+        :jobs="jobs"
+        :tech="embed ? null : tech"
+        :on="focus.jobs"
+        class="pt-6"
+        :class="{ '-mb-[10px]': !embed }"
+        @hover="job"
+      />
     </Card>
   </div>
 </template>
